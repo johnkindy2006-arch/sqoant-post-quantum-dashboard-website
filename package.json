@@ -13,6 +13,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "snapshot": "node scripts/snapshot.ts",
+    "social-card": "node scripts/social-card.ts",
     "e2e": "playwright test"
   },
   "dependencies": {

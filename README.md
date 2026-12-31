@@ -32,6 +32,8 @@ Copy `.env.example` to `.env`. All values are public and read at build time.
 
 Take the registry program ID only from an official source, and recheck the account layout in `src/lib/registry.ts` against the released program first. The RPC must accept browser requests; Solana's public mainnet RPC answers them with 403.
 
+The link preview image is `public/social-card.png`; `npm run social-card` redraws it. Its address in `index.html` must be absolute, so change it there if the site moves to another domain.
+
 ## Where data comes from
 
 | Data | Kind | Source |
