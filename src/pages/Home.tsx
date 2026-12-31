@@ -35,7 +35,7 @@ export function Home() {
       </section>
 
       <div className="grid-2">
-        <Panel title="Latest ML-DSA-44 use on the test cluster" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.refresh()}>
+        <Panel title="ML-DSA-44 use on the test cluster" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.refresh()}>
           <SchemeShare sample={sample.data} />
         </Panel>
         <Panel title="Edgenet, the public test cluster" source={sources.edgenet} freshness={overview.freshness} onRetry={() => void overviewLive.refresh()}>

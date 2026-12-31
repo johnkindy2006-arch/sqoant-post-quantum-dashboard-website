@@ -26,7 +26,7 @@ export function Activity() {
       <div className="grid-2">
         <Panel title="How many used ML-DSA-44" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.refresh()}>
           <SchemeShare sample={sample.data} />
-          <p className="hint">The cluster publishes no all-time ML-DSA-44 total. We read the newest blocks and check each signature, so this is a recent sample.</p>
+          <p className="hint">The cluster publishes no all-time ML-DSA-44 total. We sample transactions evenly from the last 12 hours and check each signature, so this is an estimate and shifts a little between readings.</p>
         </Panel>
         <Panel title="Newest transactions" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.refresh()}>
           {sample.data.recent.length === 0 ? (

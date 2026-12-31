@@ -31,8 +31,6 @@ export interface SchemeSample {
   withMlDsa: number;
   ed25519Only: number;
   other: number;
-  fromSlot: number;
-  toSlot: number;
   fromTime: number;
   toTime: number;
   recent: SampledTx[];
@@ -103,29 +101,36 @@ export async function fetchOverview(now = Date.now()): Promise<Overview> {
   };
 }
 
-/** Newest active minutes, as slot ranges, until about `target` transactions are covered. */
-export function pickRanges(samples: PerfSample[], target: number, maxRanges = 4): { from: number; to: number }[] {
-  const ranges: { from: number; to: number }[] = [];
-  let left = target;
-  for (const s of samples) {
-    if (left <= 0 || ranges.length === maxRanges) break;
-    if (!s.numTransactions || !s.numSlots) continue;
-    // In a very busy minute read only its newest slots, so one visit never downloads a flood of blocks.
-    const share = Math.min(1, (left * 2) / s.numTransactions);
-    ranges.push({ from: s.slot - Math.ceil(s.numSlots * share) + 1, to: s.slot });
-    left -= s.numTransactions * share;
-  }
-  return ranges;
+export interface Pick {
+  from: number;
+  to: number;
+  /** How many transactions to read from this minute. */
+  take: number;
 }
 
-export function tally(blocks: { slot: number; block: Block }[]): SchemeSample {
-  const txs: SampledTx[] = [];
-  for (const { slot, block } of blocks) {
-    for (const { transaction } of block.transactions) {
-      txs.push({ slot, time: (block.blockTime ?? 0) * 1000, schemes: transaction.signatures.map(schemeOf) });
-    }
+/**
+ * Picks minutes at even steps through the period's transactions, not through its
+ * time. A minute is picked in proportion to how busy it was, and each pick reads
+ * the same number of transactions, so a burst weighs only as much as its real share.
+ */
+export function pickMinutes(samples: PerfSample[], picks: number, perPick: number): Pick[] {
+  const busy = samples.filter((s) => s.numTransactions > 0 && s.numSlots > 0);
+  const total = busy.reduce((n, s) => n + s.numTransactions, 0);
+  const chosen = new Map<number, Pick>();
+  let i = 0;
+  let passed = 0;
+  for (let k = 0; k < picks && total > 0; k++) {
+    const point = ((k + 0.5) / picks) * total;
+    while (passed + busy[i]!.numTransactions <= point) passed += busy[i++]!.numTransactions;
+    const s = busy[i]!;
+    const pick = chosen.get(s.slot) ?? { from: s.slot - s.numSlots + 1, to: s.slot, take: 0 };
+    pick.take += perPick;
+    chosen.set(s.slot, pick);
   }
-  txs.sort((a, b) => b.slot - a.slot);
+  return [...chosen.values()];
+}
+
+export function tally(txs: SampledTx[], newest: SampledTx[] = []): SchemeSample {
   const withMlDsa = txs.filter((t) => t.schemes.includes('ml-dsa-44')).length;
   const ed25519Only = txs.filter((t) => t.schemes.length > 0 && t.schemes.every((s) => s === 'ed25519')).length;
   const times = txs.map((t) => t.time).filter(Boolean);
@@ -134,44 +139,65 @@ export function tally(blocks: { slot: number; block: Block }[]): SchemeSample {
     withMlDsa,
     ed25519Only,
     other: txs.length - withMlDsa - ed25519Only,
-    fromSlot: txs.at(-1)?.slot ?? 0,
-    toSlot: txs[0]?.slot ?? 0,
     fromTime: times.length ? Math.min(...times) : 0,
     toTime: times.length ? Math.max(...times) : 0,
-    recent: txs.slice(0, 5),
+    recent: newest,
   };
 }
 
-const BLOCKS_PER_BATCH = 60;
-const PARALLEL = 3;
+const BLOCKS_PER_BATCH = 45;
+const PARALLEL = 6;
+const NEWEST = 5;
 
-/** Reads the newest non-empty blocks in full and counts which signature scheme each transaction used. */
-export async function fetchSchemeSample(target = 120, maxRanges?: number): Promise<SchemeSample> {
-  const [samples] = await rpcBatch(EDGENET_RPC, [{ method: 'getRecentPerformanceSamples', params: [MAX_SAMPLES] }]);
-  if (samples instanceof Error) throw samples;
-  const ranges = pickRanges(samples as PerfSample[], target, maxRanges);
-  if (!ranges.length) return tally([]);
-
-  const slotLists = await rpcBatch(EDGENET_RPC, ranges.map((r) => ({ method: 'getBlocks', params: [r.from, r.to] })));
-  const slots = slotLists.flatMap((l) => {
-    if (l instanceof Error) throw l;
-    return l as number[];
-  });
-  const batches: number[][] = [];
-  for (let i = 0; i < slots.length; i += BLOCKS_PER_BATCH) batches.push(slots.slice(i, i + BLOCKS_PER_BATCH));
-
-  const blocks: { slot: number; block: Block }[] = [];
+/** Reads blocks in the given order until it has `take` transactions or runs out of blocks. */
+async function readTransactions(slots: number[], take: number): Promise<SampledTx[]> {
   const options = { encoding: 'json', transactionDetails: 'full', maxSupportedTransactionVersion: 2, rewards: false };
+  const txs: SampledTx[] = [];
+  for (let i = 0; i < slots.length && txs.length < take; i += BLOCKS_PER_BATCH) {
+    const batch = slots.slice(i, i + BLOCKS_PER_BATCH);
+    const blocks = await rpcBatch(EDGENET_RPC, batch.map((slot) => ({ method: 'getBlock', params: [slot, options] })));
+    blocks.forEach((result, k) => {
+      // Failing on a missing block keeps a partial read from posing as a full sample.
+      if (result instanceof Error) throw result;
+      const block = result as Block | null;
+      for (const { transaction } of block?.transactions ?? []) {
+        txs.push({ slot: batch[k]!, time: (block!.blockTime ?? 0) * 1000, schemes: transaction.signatures.map(schemeOf) });
+      }
+    });
+  }
+  return txs.slice(0, take);
+}
+
+/** Samples transactions from across the last 12 hours and counts which signature scheme each one used. */
+export async function fetchSchemeSample(picks = 20, perPick = 8): Promise<SchemeSample> {
+  const [result] = await rpcBatch(EDGENET_RPC, [{ method: 'getRecentPerformanceSamples', params: [MAX_SAMPLES] }]);
+  if (result instanceof Error) throw result;
+  const samples = result as PerfSample[];
+  const minutes = pickMinutes(samples, picks, perPick);
+  if (!minutes.length) return tally([]);
+
+  // The newest transactions are listed separately and never join the count.
+  const latest: Pick[] = [];
+  let found = 0;
+  for (const s of samples) {
+    if (found >= NEWEST) break;
+    if (!s.numTransactions) continue;
+    latest.push({ from: s.slot - s.numSlots + 1, to: s.slot, take: NEWEST });
+    found += s.numTransactions;
+  }
+
+  const all = [...minutes, ...latest];
+  const slotLists: unknown[] = await rpcBatch(EDGENET_RPC, all.map((p) => ({ method: 'getBlocks', params: [p.from, p.to] })));
+  const reads: SampledTx[][] = [];
+  const queue = all.map((_, i) => i);
   const worker = async () => {
-    for (let batch = batches.shift(); batch; batch = batches.shift()) {
-      const results = await rpcBatch(EDGENET_RPC, batch.map((slot) => ({ method: 'getBlock', params: [slot, options] })));
-      results.forEach((block, i) => {
-        // Failing on a missing block keeps a partial read from posing as a full count.
-        if (block instanceof Error) throw block;
-        if (block) blocks.push({ slot: batch[i]!, block: block as Block });
-      });
+    for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
+      const slots = slotLists[i];
+      if (slots instanceof Error) throw slots;
+      const order = i < minutes.length ? (slots as number[]) : [...(slots as number[])].reverse();
+      reads[i] = await readTransactions(order, all[i]!.take);
     }
   };
   await Promise.all(Array.from({ length: PARALLEL }, worker));
-  return tally(blocks);
+  return tally(reads.slice(0, minutes.length).flat(), reads.slice(minutes.length).flat().slice(0, NEWEST));
 }

@@ -37,7 +37,7 @@ Take the registry program ID only from an official source, and recheck the accou
 | Data | Kind | Source |
 | --- | --- | --- |
 | Edgenet totals and 12-hour chart | Live, every 30 seconds | `https://edgenet.solana.com` |
-| ML-DSA-44 count | Live sample, every 3 minutes | Newest Edgenet blocks; each signature is classified by its size |
+| ML-DSA-44 count | Live sample, every 10 minutes | About 160 transactions spread evenly over the last 12 hours' transactions; each signature is classified by its size |
 | Registry status | Live, every 10 minutes | `PROGRAM_ID` in `solana-program/pq-key-registry` |
 | Roadmap, scheme sizes, explanations | Published, with a check date | `src/data/facts.ts` |
 

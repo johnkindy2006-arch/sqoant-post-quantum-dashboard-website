@@ -1,153 +1,151 @@
 {
-  "takenAt": 1798756426210,
+  "takenAt": 1798758326754,
   "overview": {
     "stats": {
       "genesisHash": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
       "version": "5.0.0-alpha.2",
-      "slot": 3765727,
-      "totalTransactions": 783483
+      "slot": 3775740,
+      "totalTransactions": 784705
     },
     "buckets": [
       {
-        "start": 1798713216089,
-        "transactions": 2420
+        "start": 1798715118248,
+        "transactions": 2290
       },
       {
-        "start": 1798715016089,
-        "transactions": 2378
+        "start": 1798716918248,
+        "transactions": 1635
       },
       {
-        "start": 1798716816089,
-        "transactions": 1614
+        "start": 1798718718248,
+        "transactions": 1612
       },
       {
-        "start": 1798718616089,
-        "transactions": 1657
+        "start": 1798720518248,
+        "transactions": 1784
       },
       {
-        "start": 1798720416089,
-        "transactions": 1721
+        "start": 1798722318248,
+        "transactions": 1318
       },
       {
-        "start": 1798722216089,
-        "transactions": 1389
+        "start": 1798724118248,
+        "transactions": 1699
       },
       {
-        "start": 1798724016089,
-        "transactions": 1636
+        "start": 1798725918248,
+        "transactions": 984
       },
       {
-        "start": 1798725816089,
-        "transactions": 1017
+        "start": 1798727718248,
+        "transactions": 1208
       },
       {
-        "start": 1798727616089,
-        "transactions": 1215
+        "start": 1798729518248,
+        "transactions": 894
       },
       {
-        "start": 1798729416089,
-        "transactions": 924
+        "start": 1798731318248,
+        "transactions": 1385
       },
       {
-        "start": 1798731216089,
-        "transactions": 1382
+        "start": 1798733118248,
+        "transactions": 1089
       },
       {
-        "start": 1798733016089,
-        "transactions": 1080
+        "start": 1798734918248,
+        "transactions": 1198
       },
       {
-        "start": 1798734816089,
-        "transactions": 1066
+        "start": 1798736718248,
+        "transactions": 729
       },
       {
-        "start": 1798736616089,
-        "transactions": 849
+        "start": 1798738518248,
+        "transactions": 1384
       },
       {
-        "start": 1798738416089,
-        "transactions": 1401
+        "start": 1798740318248,
+        "transactions": 841
       },
       {
-        "start": 1798740216089,
-        "transactions": 846
+        "start": 1798742118248,
+        "transactions": 789
       },
       {
-        "start": 1798742016089,
-        "transactions": 771
+        "start": 1798743918248,
+        "transactions": 556
       },
       {
-        "start": 1798743816089,
-        "transactions": 548
+        "start": 1798745718248,
+        "transactions": 422
       },
       {
-        "start": 1798745616089,
-        "transactions": 426
+        "start": 1798747518248,
+        "transactions": 141
       },
       {
-        "start": 1798747416089,
-        "transactions": 157
+        "start": 1798749318248,
+        "transactions": 770
       },
       {
-        "start": 1798749216089,
-        "transactions": 613
+        "start": 1798751118248,
+        "transactions": 186
       },
       {
-        "start": 1798751016089,
-        "transactions": 351
+        "start": 1798752918248,
+        "transactions": 893
       },
       {
-        "start": 1798752816089,
-        "transactions": 560
+        "start": 1798754718248,
+        "transactions": 354
       },
       {
-        "start": 1798754616089,
-        "transactions": 687
+        "start": 1798756518248,
+        "transactions": 1208
       }
     ],
     "minutes": 720
   },
   "sample": {
-    "transactions": 1011,
-    "withMlDsa": 995,
-    "ed25519Only": 16,
+    "transactions": 997,
+    "withMlDsa": 954,
+    "ed25519Only": 43,
     "other": 0,
-    "fromSlot": 3750406,
-    "toSlot": 3764755,
-    "fromTime": 1798753504000,
-    "toTime": 1798756231000,
+    "fromTime": 1798715061000,
+    "toTime": 1798758213000,
     "recent": [
       {
-        "slot": 3764755,
-        "time": 1798756231000,
+        "slot": 3775285,
+        "time": 1798758232000,
         "schemes": [
           "ml-dsa-44"
         ]
       },
       {
-        "slot": 3764755,
-        "time": 1798756231000,
+        "slot": 3775284,
+        "time": 1798758231000,
         "schemes": [
           "ml-dsa-44"
         ]
       },
       {
-        "slot": 3764704,
-        "time": 1798756222000,
+        "slot": 3775284,
+        "time": 1798758231000,
         "schemes": [
           "ml-dsa-44"
         ]
       },
       {
-        "slot": 3764702,
-        "time": 1798756221000,
+        "slot": 3775284,
+        "time": 1798758231000,
         "schemes": [
           "ml-dsa-44"
         ]
       },
       {
-        "slot": 3764702,
-        "time": 1798756221000,
+        "slot": 3775284,
+        "time": 1798758231000,
         "schemes": [
           "ml-dsa-44"
         ]

@@ -2,8 +2,8 @@ import { base58, base64 } from '@scure/base';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { checkAddress, findProgramAddress } from '../src/lib/address.ts';
 import { getCountdown, TARGET_END, TARGET_START } from '../src/lib/countdown.ts';
-import { fetchSchemeSample, pickRanges, schemeOf, tally, toBuckets } from '../src/lib/edgenet.ts';
-import { formatShare } from '../src/lib/format.ts';
+import { fetchSchemeSample, pickMinutes, schemeOf, tally, toBuckets, type Scheme } from '../src/lib/edgenet.ts';
+import { formatPeriod, formatShare } from '../src/lib/format.ts';
 import { createLive } from '../src/lib/live.ts';
 import { lookupBackupKey, parseRegistry, readProgramIdStatus, registryAddress, registryEnabled } from '../src/lib/registry.ts';
 import { getTokenState } from '../src/lib/token.ts';
@@ -130,19 +130,37 @@ describe('edgenet', () => {
     expect(schemeOf(base58.encode(new Uint8Array(700).fill(2)))).toBe('other');
   });
   it('counts a mixed transaction once, as ML-DSA-44', () => {
-    const tx = (...signatures: string[]) => ({ transaction: { signatures } });
-    const s = tally([{ slot: 5, block: { blockTime: 10, transactions: [tx(ed, mlDsa), tx(ed)] } }, { slot: 9, block: { blockTime: 12, transactions: [tx(mlDsa)] } }]);
-    expect(s).toMatchObject({ transactions: 3, withMlDsa: 2, ed25519Only: 1, other: 0, fromSlot: 5, toSlot: 9, toTime: 12_000 });
-    expect(s.recent[0]!.slot).toBe(9);
+    const tx = (time: number, ...schemes: Scheme[]) => ({ slot: time, time, schemes });
+    expect(tally([tx(10, 'ed25519', 'ml-dsa-44'), tx(12, 'ed25519'), tx(14, 'ml-dsa-44')]))
+      .toMatchObject({ transactions: 3, withMlDsa: 2, ed25519Only: 1, other: 0, fromTime: 10, toTime: 14 });
   });
   it('handles an empty cluster', () => {
     expect(tally([])).toMatchObject({ transactions: 0, withMlDsa: 0, recent: [] });
-    expect(pickRanges([{ slot: 9, numSlots: 5, numTransactions: 0, samplePeriodSecs: 60 }], 100)).toEqual([]);
+    expect(pickMinutes([{ slot: 9, numSlots: 5, numTransactions: 0, samplePeriodSecs: 60 }], 20, 8)).toEqual([]);
     expect(toBuckets([], 0, 30)).toEqual([]);
   });
-  it('caps how much of a very busy minute it reads', () => {
-    const [r] = pickRanges([{ slot: 1000, numSlots: 300, numTransactions: 60_000, samplePeriodSecs: 60 }], 100);
-    expect(r!.to - r!.from + 1).toBe(1);
+  it('gives a burst only its real share of the sample', () => {
+    const minute = (slot: number, n: number) => ({ slot, numSlots: 100, numTransactions: n, samplePeriodSecs: 60 });
+    // 100 of 1,000 transactions fall in the newest minute.
+    const picks = pickMinutes([minute(1000, 100), ...Array.from({ length: 90 }, (_, i) => minute(900 - i, 10))], 20, 8);
+    expect(picks.reduce((n, p) => n + p.take, 0)).toBe(160);
+    expect(picks[0]).toEqual({ from: 901, to: 1000, take: 16 });
+    expect(picks.at(-1)!.to).toBeLessThan(820);
+  });
+  it('samples evenly but still lists the newest transactions first', async () => {
+    vi.stubGlobal('fetch', vi.fn(async (_: string, init: RequestInit) => Response.json(
+      JSON.parse(String(init.body)).map(({ id, method, params }: { id: number; method: string; params: number[] }) => ({
+        id,
+        result: method === 'getRecentPerformanceSamples'
+          ? [20, 10].map((slot) => ({ slot, numSlots: 10, numTransactions: 10, samplePeriodSecs: 60 }))
+          : method === 'getBlocks'
+            ? Array.from({ length: 10 }, (_, i) => params[0]! + i)
+            : { blockTime: params[0], transactions: [{ transaction: { signatures: [params[0]! > 10 ? ed : mlDsa] } }] },
+      })),
+    )));
+    const s = await fetchSchemeSample(2, 4);
+    expect(s).toMatchObject({ transactions: 8, withMlDsa: 4, ed25519Only: 4 });
+    expect(s.recent.map((t) => t.slot)).toEqual([20, 19, 18, 17, 16]);
   });
   it('builds buckets oldest first and drops a partial one', () => {
     const s = [5, 4, 3, 2, 1].map((n) => ({ slot: n, numSlots: 1, numTransactions: n, samplePeriodSecs: 60 }));
@@ -152,7 +170,7 @@ describe('edgenet', () => {
     vi.stubGlobal('fetch', vi.fn(async (_: string, init: RequestInit) => {
       const [first] = JSON.parse(String(init.body));
       if (first.method === 'getRecentPerformanceSamples') return Response.json([{ id: 0, result: [{ slot: 2, numSlots: 1, numTransactions: 1, samplePeriodSecs: 60 }] }]);
-      if (first.method === 'getBlocks') return Response.json([{ id: 0, result: [2] }]);
+      if (first.method === 'getBlocks') return Response.json([{ id: 0, result: [2] }, { id: 1, result: [2] }]);
       return Response.json([{ id: 0, error: { code: -32001, message: 'Block cleaned up' } }]);
     }));
     await expect(fetchSchemeSample()).rejects.toThrow('cleaned up');
@@ -160,6 +178,10 @@ describe('edgenet', () => {
 });
 
 describe('small rules', () => {
+  it('names both days when a period crosses midnight', () => {
+    expect(formatPeriod(Date.UTC(2026, 11, 31, 10, 41), Date.UTC(2026, 11, 31, 22, 39))).toBe('31 Dec, 10:41 to 22:39 UTC');
+    expect(formatPeriod(Date.UTC(2026, 11, 31, 22), Date.UTC(2027, 0, 1, 9, 5))).toBe('31 Dec, 22:00 to 1 Jan, 09:05 UTC');
+  });
   it('has no token without a well-formed mint', () => {
     expect(getTokenState(null)).toEqual({ live: false });
     expect(getTokenState('coming-soon')).toEqual({ live: false });
