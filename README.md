@@ -1,1 +1,46 @@
-# sqoant-post-quantum-dashboard-website
+# Sqoant
+
+Solana's post-quantum countdown: a read-only dashboard about Solana's move to post-quantum signatures.
+
+Independent project. Not affiliated with or endorsed by Solana, the Solana Foundation, or Anza.
+
+## Run it
+
+Needs Node 22.18 or later.
+
+```sh
+npm install
+npm run dev        # http://localhost:5173
+npm test           # unit and component tests
+npm run build      # typecheck and production build into dist/
+npm run preview    # serve the build on http://localhost:4173
+npm run e2e        # browser tests on desktop and mobile; build first
+```
+
+`npm run e2e` needs Chromium once: `npx playwright install chromium`.
+
+`dist/` is a static site. The host must serve `index.html` for unknown paths; `vercel.json` and `public/_redirects` do this for Vercel and Netlify.
+
+## Settings
+
+Copy `.env.example` to `.env`. All values are public and read at build time.
+
+| Variable | Until it is set |
+| --- | --- |
+| `VITE_SQOANT_MINT` | The Token page says the token is not live. A malformed address counts as unset. |
+| `VITE_REGISTRY_PROGRAM_ID`, `VITE_REGISTRY_RPC_URL` | The wallet check validates addresses but says backup keys can't be checked yet. Both are needed. |
+
+Take the registry program ID only from an official source, and recheck the account layout in `src/lib/registry.ts` against the released program first. The RPC must accept browser requests; Solana's public mainnet RPC answers them with 403.
+
+## Where data comes from
+
+| Data | Kind | Source |
+| --- | --- | --- |
+| Edgenet totals and 12-hour chart | Live, every 30 seconds | `https://edgenet.solana.com` |
+| ML-DSA-44 count | Live sample, every 3 minutes | Newest Edgenet blocks; each signature is classified by its size |
+| Registry status | Live, every 10 minutes | `PROGRAM_ID` in `solana-program/pq-key-registry` |
+| Roadmap, scheme sizes, explanations | Published, with a check date | `src/data/facts.ts` |
+
+If Edgenet can't be reached, panels show `src/data/snapshot.json` with its date. Refresh it with `npm run snapshot`. After editing `src/data/facts.ts`, update `FACTS_CHECKED`. If Edgenet is reset, update `KNOWN_GENESIS`.
+
+When post-quantum signing goes live, the "not live" banner in `src/App.tsx` must be changed by hand. That is deliberate: it is a factual claim someone should verify.

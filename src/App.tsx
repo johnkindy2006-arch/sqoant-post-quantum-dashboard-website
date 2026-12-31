@@ -1,0 +1,141 @@
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { Route, Routes, useLocation, useNavigate } from 'react-router';
+import { Mark, navIcons } from './components/icons.tsx';
+import { TransitionLink } from './components/TransitionLink.tsx';
+import { isFlick, prefersReducedMotion, useSwipe } from './lib/motion.ts';
+import { pageIndex, pages } from './lib/pages.ts';
+import { captureLeavingPage, playEnter } from './lib/transition.ts';
+import { About } from './pages/About.tsx';
+import { Activity } from './pages/Activity.tsx';
+import { Home } from './pages/Home.tsx';
+import { Token } from './pages/Token.tsx';
+import { Wallet } from './pages/Wallet.tsx';
+
+function Nav({ current }: { current: number }) {
+  return (
+    <nav className="nav" aria-label="Main" style={{ '--i': Math.max(0, current) } as React.CSSProperties}>
+      {current >= 0 && <i className="nav-thumb" aria-hidden="true" />}
+      {pages.map((p, i) => (
+        <TransitionLink key={p.path} to={p.path} aria-current={i === current ? 'page' : undefined}>
+          {navIcons[p.path]}
+          <span>{p.name}</span>
+        </TransitionLink>
+      ))}
+    </nav>
+  );
+}
+
+function NotFound() {
+  return (
+    <div className="intro">
+      <h1>There is nothing at this address.</h1>
+      <p className="lead">The link may be old or mistyped.</p>
+      <TransitionLink className="button" to="/">Go to the countdown</TransitionLink>
+    </div>
+  );
+}
+
+export function App() {
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const index = pageIndex(pathname);
+  const page = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const peek = useRef<HTMLDivElement>(null);
+  const previous = useRef(index);
+  const firstRender = useRef(true);
+
+  useLayoutEffect(() => {
+    document.title = pages[index]?.title ?? 'Page not found | Sqoant';
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (previous.current === index) return;
+    const direction = Math.sign(index - previous.current);
+    previous.current = index;
+    window.scrollTo(0, 0);
+    page.current?.focus({ preventScroll: true });
+    if (page.current) playEnter(page.current, direction);
+  }, [index]);
+
+  // A soft light that follows the mouse across panels.
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    const light = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const panel = (e.target as Element).closest?.<HTMLElement>('.glow');
+      if (!panel) return;
+      const box = panel.getBoundingClientRect();
+      panel.style.setProperty('--mx', `${e.clientX - box.left}px`);
+      panel.style.setProperty('--my', `${e.clientY - box.top}px`);
+    };
+    document.addEventListener('pointermove', light, { passive: true });
+    return () => document.removeEventListener('pointermove', light);
+  }, []);
+
+  const neighbour = (dx: number) => (index < 0 ? undefined : pages[index - Math.sign(dx)]);
+  const drag = (dx: number, settle = false) => {
+    const el = page.current;
+    const hint = peek.current;
+    const to = neighbour(dx);
+    // At the first and last page there is nowhere to go, so the page only gives a little.
+    const x = to ? dx : dx * 0.22;
+    if (el) {
+      el.style.transition = settle && !prefersReducedMotion() ? 'transform .32s cubic-bezier(.2,.8,.2,1)' : 'none';
+      el.style.transform = x ? `translate3d(${x}px,0,0)` : '';
+    }
+    if (hint) {
+      const progress = Math.min(1, Math.abs(dx) / (window.innerWidth * 0.28));
+      hint.textContent = to?.name ?? hint.textContent;
+      hint.dataset.side = dx < 0 ? 'right' : 'left';
+      hint.dataset.ready = String(progress === 1);
+      hint.style.opacity = to && dx ? String(progress) : '0';
+    }
+    document.documentElement.style.setProperty('--drag', to ? String(-x / window.innerWidth) : '0');
+  };
+
+  useSwipe(stage, {
+    ignore: '[data-deck], [data-no-swipe], input, textarea',
+    onMove: (dx) => drag(dx),
+    onEnd(dx, velocity) {
+      const to = neighbour(dx);
+      if (to && isFlick(dx, velocity, window.innerWidth)) {
+        captureLeavingPage(dx, true);
+        drag(0);
+        void navigate(to.path);
+      } else {
+        drag(0, true);
+      }
+    },
+    onCancel: () => drag(0, true),
+  });
+
+  return (
+    <>
+      <a className="skip" href="#content">Skip to content</a>
+      <header className="top">
+        <TransitionLink to="/" className="brand" aria-label="Sqoant home"><Mark /> Sqoant</TransitionLink>
+        <Nav current={index} />
+      </header>
+      <p className="status-bar"><i aria-hidden="true" /> Post-quantum signatures are not live on Solana mainnet yet.</p>
+      <div className="stage" ref={stage}>
+        <main className="page" id="content" key={pathname} ref={page} tabIndex={-1}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/activity" element={<Activity />} />
+            <Route path="/wallet" element={<Wallet />} />
+            <Route path="/token" element={<Token />} />
+            <Route path="/about" element={<About />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+          <footer className="site-foot">
+            <p>Sqoant is an independent, read-only site. It is not affiliated with or endorsed by Solana, the Solana Foundation, or Anza.</p>
+            <p>It never asks for a wallet connection, a seed phrase, or a private key.</p>
+          </footer>
+        </main>
+      </div>
+      <div className="peek" ref={peek} aria-hidden="true" />
+    </>
+  );
+}

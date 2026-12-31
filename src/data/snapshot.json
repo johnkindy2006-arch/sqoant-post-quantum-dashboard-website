@@ -1,0 +1,157 @@
+{
+  "takenAt": 1798756426210,
+  "overview": {
+    "stats": {
+      "genesisHash": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
+      "version": "5.0.0-alpha.2",
+      "slot": 3765727,
+      "totalTransactions": 783483
+    },
+    "buckets": [
+      {
+        "start": 1798713216089,
+        "transactions": 2420
+      },
+      {
+        "start": 1798715016089,
+        "transactions": 2378
+      },
+      {
+        "start": 1798716816089,
+        "transactions": 1614
+      },
+      {
+        "start": 1798718616089,
+        "transactions": 1657
+      },
+      {
+        "start": 1798720416089,
+        "transactions": 1721
+      },
+      {
+        "start": 1798722216089,
+        "transactions": 1389
+      },
+      {
+        "start": 1798724016089,
+        "transactions": 1636
+      },
+      {
+        "start": 1798725816089,
+        "transactions": 1017
+      },
+      {
+        "start": 1798727616089,
+        "transactions": 1215
+      },
+      {
+        "start": 1798729416089,
+        "transactions": 924
+      },
+      {
+        "start": 1798731216089,
+        "transactions": 1382
+      },
+      {
+        "start": 1798733016089,
+        "transactions": 1080
+      },
+      {
+        "start": 1798734816089,
+        "transactions": 1066
+      },
+      {
+        "start": 1798736616089,
+        "transactions": 849
+      },
+      {
+        "start": 1798738416089,
+        "transactions": 1401
+      },
+      {
+        "start": 1798740216089,
+        "transactions": 846
+      },
+      {
+        "start": 1798742016089,
+        "transactions": 771
+      },
+      {
+        "start": 1798743816089,
+        "transactions": 548
+      },
+      {
+        "start": 1798745616089,
+        "transactions": 426
+      },
+      {
+        "start": 1798747416089,
+        "transactions": 157
+      },
+      {
+        "start": 1798749216089,
+        "transactions": 613
+      },
+      {
+        "start": 1798751016089,
+        "transactions": 351
+      },
+      {
+        "start": 1798752816089,
+        "transactions": 560
+      },
+      {
+        "start": 1798754616089,
+        "transactions": 687
+      }
+    ],
+    "minutes": 720
+  },
+  "sample": {
+    "transactions": 1011,
+    "withMlDsa": 995,
+    "ed25519Only": 16,
+    "other": 0,
+    "fromSlot": 3750406,
+    "toSlot": 3764755,
+    "fromTime": 1798753504000,
+    "toTime": 1798756231000,
+    "recent": [
+      {
+        "slot": 3764755,
+        "time": 1798756231000,
+        "schemes": [
+          "ml-dsa-44"
+        ]
+      },
+      {
+        "slot": 3764755,
+        "time": 1798756231000,
+        "schemes": [
+          "ml-dsa-44"
+        ]
+      },
+      {
+        "slot": 3764704,
+        "time": 1798756222000,
+        "schemes": [
+          "ml-dsa-44"
+        ]
+      },
+      {
+        "slot": 3764702,
+        "time": 1798756221000,
+        "schemes": [
+          "ml-dsa-44"
+        ]
+      },
+      {
+        "slot": 3764702,
+        "time": 1798756221000,
+        "schemes": [
+          "ml-dsa-44"
+        ]
+      }
+    ]
+  }
+}
