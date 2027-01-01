@@ -2,11 +2,12 @@ import { Countdown } from '../components/Countdown.tsx';
 import { Deck } from '../components/Deck.tsx';
 import { HeroActions } from '../components/HeroActions.tsx';
 import { Arrow } from '../components/icons.tsx';
-import { Lattice } from '../components/Lattice.tsx';
 import { AnimatedNumber } from '../components/Number.tsx';
 import { Panel, withFallback } from '../components/Panel.tsx';
 import { MilestoneCard } from '../components/Roadmap.tsx';
+import { SceneSpot } from '../components/Scene.tsx';
 import { SchemeShare } from '../components/SchemeShare.tsx';
+import { SizeGap } from '../components/SizeGap.tsx';
 import { TransitionLink } from '../components/TransitionLink.tsx';
 import { FACTS_CHECKED, KNOWN_GENESIS, milestones, snapshot, sources } from '../data/facts.ts';
 import { overviewLive, sampleLive } from '../data/live.ts';
@@ -29,7 +30,7 @@ export function Home() {
   return (
     <>
       <section className="hero" id="countdown" aria-label="Countdown">
-        <Lattice />
+        <SceneSpot />
         <div className="hero-copy">
           <h1>Solana’s <span className="nowrap">post-quantum</span> countdown.</h1>
           <p className="lead">
@@ -37,11 +38,13 @@ export function Home() {
           </p>
         </div>
         <Countdown />
+        <div className="hero-end">
         <p className="hero-note">
           Counting to 1 February 2027, 00:00 UTC, the start of the target month. No exact day has been announced.{' '}
           <a href={sources.roadmap.url} target="_blank" rel="noreferrer">{sources.roadmap.label}</a>, checked {formatDay(FACTS_CHECKED)}.
         </p>
         <HeroActions />
+        </div>
       </section>
 
       <section className="section" id="now" aria-labelledby="now-title">
@@ -64,6 +67,8 @@ export function Home() {
         </Panel>
         </div>
       </section>
+
+      <SizeGap />
 
       <section className="section" id="road" aria-labelledby="road-title">
         <div className="section-head">

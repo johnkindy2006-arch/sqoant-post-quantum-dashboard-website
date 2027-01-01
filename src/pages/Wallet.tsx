@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { SceneSpot } from '../components/Scene.tsx';
 import { Panel, type Freshness } from '../components/Panel.tsx';
 import { config } from '../config.ts';
 import { sources } from '../data/facts.ts';
@@ -59,7 +60,8 @@ export function Wallet({ programId = config.registryProgramId, rpcUrl = config.r
 
   return (
     <>
-      <div className="intro">
+      <div className="intro has-spot">
+        <SceneSpot />
         <h1>Has this wallet recorded a backup key?</h1>
         <p className="lead">Solana is building a registry where holders record post-quantum backup keys. {enabled ? 'Paste a public address to look it up.' : 'It isn’t open yet, so no wallet has an official record. You can still check that an address is valid.'}</p>
       </div>

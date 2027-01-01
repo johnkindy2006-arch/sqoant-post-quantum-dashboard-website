@@ -1,5 +1,6 @@
 import { Deck } from '../components/Deck.tsx';
 import { FlipCard } from '../components/FlipCard.tsx';
+import { SceneSpot } from '../components/Scene.tsx';
 import { Panel } from '../components/Panel.tsx';
 import { SignLab } from '../components/SignLab.tsx';
 import { stateLabel } from '../components/Roadmap.tsx';
@@ -17,7 +18,8 @@ const QUESTIONS = [
 export function About() {
   return (
     <>
-      <div className="intro">
+      <div className="intro has-spot">
+        <SceneSpot />
         <h1><span className="nowrap">Post-quantum</span> signatures, in plain words</h1>
         <p className="lead">A signature proves that you approved a transaction. Post-quantum signatures are a newer kind, built so that even a powerful quantum computer couldn’t fake one.</p>
       </div>

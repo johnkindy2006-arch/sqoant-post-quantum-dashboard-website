@@ -92,6 +92,8 @@ test('a blocked script leaves a message, not a blank page', async ({ page }) => 
 });
 
 test('live panels recover on their own after an outage', async ({ page }) => {
+  // runFor() fires every animation frame it skips over, so leave the moving backdrop out of this one.
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.clock.install();
   await page.goto('/');
   await expect(page.getByText('Live data is unavailable right now')).toHaveCount(2);

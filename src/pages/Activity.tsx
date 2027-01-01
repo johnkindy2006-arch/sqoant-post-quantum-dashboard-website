@@ -2,6 +2,7 @@ import { ActivityChart } from '../components/ActivityChart.tsx';
 import { BlockStream } from '../components/BlockStream.tsx';
 import { ByteField } from '../components/ByteField.tsx';
 import { FitCheck } from '../components/FitCheck.tsx';
+import { SceneSpot } from '../components/Scene.tsx';
 import { Panel, withFallback } from '../components/Panel.tsx';
 import { SchemeShare } from '../components/SchemeShare.tsx';
 import { FACTS_CHECKED, schemes, snapshot, sources } from '../data/facts.ts';
@@ -16,7 +17,8 @@ export function Activity() {
 
   return (
     <>
-      <div className="intro">
+      <div className="intro has-spot">
+        <SceneSpot />
         <h1>Test-cluster activity</h1>
         <p className="lead">These transactions happen on Edgenet, a public Solana cluster for trying post-quantum signatures. None of them are on mainnet, and none move real money.</p>
       </div>

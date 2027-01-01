@@ -112,12 +112,13 @@ test('reduced motion turns animation off and keeps everything visible', async ({
   await expect(page.locator('.leaving')).toHaveCount(0);
   // The spinner-free page has no running animation at all.
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-  const frame = () => page.evaluate(() => document.querySelector('canvas')!.toDataURL());
+  // The backdrop is one still picture. Compare the glass object, away from the ticking countdown.
   await page.goto('/');
-  await page.waitForTimeout(300);
-  const a = await frame();
-  await page.waitForTimeout(300);
-  expect(await frame()).toBe(a);
+  await page.waitForTimeout(400);
+  const clip = (await page.locator('[data-scene]').boundingBox())!;
+  const a = await page.screenshot({ clip });
+  await page.waitForTimeout(400);
+  expect((await page.screenshot({ clip })).equals(a)).toBe(true);
 });
 
 test.describe('touch', () => {

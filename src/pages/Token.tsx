@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { FlipCard } from '../components/FlipCard.tsx';
-import { Mark } from '../components/icons.tsx';
+import { SceneSpot } from '../components/Scene.tsx';
 import { config } from '../config.ts';
 import { getTokenState } from '../lib/token.ts';
 
@@ -63,7 +63,7 @@ export function Token({ mint = config.tokenMint }: { mint?: string | null }) {
       <div className="coin">
         <FlipCard
           name="Sqoant token"
-          front={<><Mark size={132} /><p>Sqoant</p></>}
+          front={<><SceneSpot /><p>Sqoant</p></>}
           back={<><p className="coin-word">{token.live ? 'Live on Solana' : 'Not live yet'}</p><p>{token.live ? 'Always match the full address before you trust a token.' : 'No mint address exists. Nobody can sell you this token today.'}</p></>}
         />
         <p className="hint">Tap the card to flip it.</p>

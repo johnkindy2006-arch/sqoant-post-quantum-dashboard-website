@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router';
 import { Mark, navIcons } from './components/icons.tsx';
+import { Scene, SceneSpot } from './components/Scene.tsx';
 import { SubNav } from './components/SubNav.tsx';
 import { TransitionLink } from './components/TransitionLink.tsx';
 import { isFlick, prefersReducedMotion, useSwipe } from './lib/motion.ts';
@@ -31,7 +32,8 @@ const PAGE_SWIPE = 0.22;
 
 function NotFound() {
   return (
-    <div className="intro">
+    <div className="intro has-spot">
+      <SceneSpot />
       <h1>There is nothing at this address.</h1>
       <p className="lead">The link may be old or mistyped.</p>
       <TransitionLink className="button" to="/">Go to the countdown</TransitionLink>
@@ -133,6 +135,7 @@ export function App() {
 
   return (
     <>
+      <Scene path={pathname} />
       <a className="skip" href="#content">Skip to content</a>
       <header className="top">
         <TransitionLink to="/" className="brand" aria-label="Sqoant home"><Mark /> Sqoant</TransitionLink>

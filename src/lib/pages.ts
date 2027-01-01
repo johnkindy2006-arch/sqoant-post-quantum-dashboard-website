@@ -13,7 +13,7 @@ export interface PageInfo {
 const s = (id: string, name: string): Section => ({ id, name });
 
 export const pages: PageInfo[] = [
-  { path: '/', name: 'Home', title: 'Sqoant: Solana’s post-quantum countdown', sections: [s('countdown', 'Countdown'), s('now', 'Right now'), s('road', 'Roadmap'), s('explore', 'Explore')] },
+  { path: '/', name: 'Home', title: 'Sqoant: Solana’s post-quantum countdown', sections: [s('countdown', 'Countdown'), s('now', 'Right now'), s('scale', 'The size gap'), s('road', 'Roadmap'), s('explore', 'Explore')] },
   { path: '/activity', name: 'Activity', title: 'Post-quantum activity | Sqoant', sections: [s('blocks', 'Live blocks'), s('history', 'Last 12 hours'), s('use', 'Signature use'), s('sizes', 'Sizes'), s('fit', 'Will it fit?')] },
   { path: '/wallet', name: 'Wallet', title: 'Backup-key wallet check | Sqoant', sections: [s('check', 'Check'), s('how', 'How it works'), s('registry', 'Registry status'), s('safety', 'Stay safe')] },
   { path: '/token', name: 'Token', title: 'Sqoant token | Sqoant', sections: [s('mint', 'Official address'), s('terms', 'What it is not'), s('verify', 'Spot a fake')] },
