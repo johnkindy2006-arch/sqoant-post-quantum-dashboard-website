@@ -17,7 +17,7 @@ export function Coins() {
   return (
     <>
       <div className="intro has-spot">
-        <SceneSpot />
+        <SceneSpot path="/coins" />
         <h1>Coins with a <span className="nowrap">post-quantum</span> seal</h1>
         <p className="lead">Some Solana launchpads sign a record of every launch with a post-quantum key. This page fetches those records and checks the signatures in your browser.</p>
       </div>

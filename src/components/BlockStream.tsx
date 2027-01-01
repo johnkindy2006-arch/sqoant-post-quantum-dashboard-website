@@ -5,6 +5,7 @@ import type { BlockTile } from '../lib/blocks.ts';
 import { formatNumber } from '../lib/format.ts';
 import { useLive } from '../lib/live.ts';
 import { prefersReducedMotion } from '../lib/motion.ts';
+import { Cube } from './icons.tsx';
 import { Panel, type Freshness } from './Panel.tsx';
 
 const plural = (n: number, word: string) => `${formatNumber(n)} ${word}${n === 1 ? '' : 's'}`;
@@ -41,7 +42,7 @@ function Belt({ tiles, paused }: { tiles: BlockTile[]; paused: boolean }) {
       <div className="belt-track" ref={track}>
         {tiles.map((t) => (
           <div key={t.slot} className={`block ${t.withMlDsa ? 'has-pq' : t.transactions ? 'has-tx' : ''}`} title={`Block ${formatNumber(t.slot)}: ${plural(t.transactions, 'transaction')}, ${t.withMlDsa} with ML-DSA-44`}>
-            {t.transactions > 0 && <b>{t.transactions}</b>}
+            {t.transactions > 0 ? <b>{t.transactions}</b> : <Cube />}
           </div>
         ))}
       </div>
@@ -76,7 +77,7 @@ export function BlockStream() {
         <ul className="legend">
           <li><i className="has-pq" /> Uses ML-DSA-44</li>
           <li><i className="has-tx" /> Ed25519 only</li>
-          <li><i /> No transactions</li>
+          <li><Cube /> No transactions</li>
         </ul>
         <div className="stream-foot">
           <p>{last

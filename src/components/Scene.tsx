@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useReducedMotion } from '../lib/motion.ts';
+import { Mark, navIcons } from './icons.tsx';
 import { startScene, type SceneControl } from '../lib/scene.ts';
 
 /** The backdrop shared by every page. Decorative: hidden from assistive tech and never in the way of a click. */
@@ -13,6 +14,7 @@ export function Scene({ path }: { path: string }) {
   useEffect(() => {
     if (!canvas.current) return;
     scene.current = startScene(canvas.current, latest.current, reduced);
+    document.documentElement.toggleAttribute('data-no-scene', !scene.current);
     return () => {
       scene.current?.destroy();
       scene.current = null;
@@ -24,4 +26,8 @@ export function Scene({ path }: { path: string }) {
 }
 
 /** Marks where the glass object should sit. */
-export const SceneSpot = () => <div className="scene-spot" data-scene aria-hidden="true" />;
+export const SceneSpot = ({ path = '/' }: { path?: string }) => (
+  <div className="scene-spot" data-scene aria-hidden="true">
+    <div className="scene-flat">{path === '/' ? <Mark size={120} /> : navIcons[path]}</div>
+  </div>
+);

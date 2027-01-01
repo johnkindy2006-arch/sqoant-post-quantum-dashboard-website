@@ -19,7 +19,7 @@ export function About() {
   return (
     <>
       <div className="intro has-spot">
-        <SceneSpot />
+        <SceneSpot path="/about" />
         <h1><span className="nowrap">Post-quantum</span> signatures, in plain words</h1>
         <p className="lead">A signature proves that you approved a transaction. Post-quantum signatures are a newer kind, built so that even a powerful quantum computer couldn’t fake one.</p>
       </div>

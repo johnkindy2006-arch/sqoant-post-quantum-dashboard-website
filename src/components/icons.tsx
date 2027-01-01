@@ -24,6 +24,16 @@ export const navIcons: Record<string, ReactNode> = {
   '/about': <Icon><path d="M4 5.5C7 4 10 4.5 12 6c2-1.500 5-2 8-.5V19c-3-1.500-6-1-8 .5-2-1.500-5-2-8-.5zM12 6v13.500" /></Icon>,
 };
 
+export const Cube = () => <Icon><path d="m12 3 8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9" /></Icon>;
+
+/** One drawing per tile on the home page. */
+export const tileIcons = {
+  sign: <Icon><path d="m4 20 1-4.500L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L8.500 19zM14 6.500l3.500 3.500M12.500 20H20" /></Icon>,
+  blocks: <Cube />,
+  fit: <Icon><path d="M2.500 8h19v8h-19zM6.500 8v3.500M10.200 8v5M13.800 8v3.500M17.500 8v5" /></Icon>,
+  scam: <Icon><path d="M12 3c2.500 1.800 5 2.600 8 2.800V11c0 5-3.200 8.300-8 10-4.800-1.700-8-5-8-10V5.800C7 5.600 9.500 4.800 12 3zM12 8v5M12 16.300v.1" /></Icon>,
+};
+
 export const Arrow = ({ back = false }: { back?: boolean }) => (
   <Icon><path d={back ? 'M19 12H5m6-6-6 6 6 6' : 'M5 12h14m-6-6 6 6-6 6'} /></Icon>
 );

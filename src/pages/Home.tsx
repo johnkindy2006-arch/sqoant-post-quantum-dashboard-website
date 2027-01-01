@@ -1,7 +1,7 @@
 import { Countdown } from '../components/Countdown.tsx';
 import { Deck } from '../components/Deck.tsx';
 import { HeroActions } from '../components/HeroActions.tsx';
-import { Arrow } from '../components/icons.tsx';
+import { Arrow, tileIcons } from '../components/icons.tsx';
 import { AnimatedNumber } from '../components/Number.tsx';
 import { Panel, withFallback } from '../components/Panel.tsx';
 import { MilestoneCard } from '../components/Roadmap.tsx';
@@ -15,10 +15,10 @@ import { formatDay, formatNumber } from '../lib/format.ts';
 import { useLive } from '../lib/live.ts';
 
 const EXPLORE = [
-  ['/about#try', 'Sign a message yourself', 'Make a real post-quantum signature in your browser, then try to break it.'],
-  ['/activity#blocks', 'Watch blocks arrive', 'See test-cluster blocks as they land, and which ones use ML-DSA-44.'],
-  ['/activity#fit', 'See what fits', 'Add signers and find out how much room a transaction has left.'],
-  ['/wallet#safety', 'Spot an upgrade scam', 'What to ignore while post-quantum signing isn’t live.'],
+  ['/about#try', 'Sign a message yourself', 'Make a real post-quantum signature in your browser, then try to break it.', 'sign'],
+  ['/activity#blocks', 'Watch blocks arrive', 'See test-cluster blocks as they land, and which ones use ML-DSA-44.', 'blocks'],
+  ['/activity#fit', 'See what fits', 'Add signers and find out how much room a transaction has left.', 'fit'],
+  ['/wallet#safety', 'Spot an upgrade scam', 'What to ignore while post-quantum signing isn’t live.', 'scam'],
 ] as const;
 
 export function Home() {
@@ -83,8 +83,8 @@ export function Home() {
       <section className="section" id="explore" aria-labelledby="explore-title">
         <h2 id="explore-title">Look closer</h2>
         <ul className="explore">
-          {EXPLORE.map(([to, title, body]) => (
-            <li key={to}><TransitionLink to={to} className="glow"><span><strong>{title}</strong>{body}</span><Arrow /></TransitionLink></li>
+          {EXPLORE.map(([to, title, body, icon]) => (
+            <li key={to}><TransitionLink to={to} className="glow"><span><strong>{title}</strong>{body}</span><Arrow /><i className="tile-icon">{tileIcons[icon]}</i></TransitionLink></li>
           ))}
         </ul>
       </section>

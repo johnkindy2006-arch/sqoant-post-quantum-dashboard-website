@@ -121,3 +121,16 @@ test('coin seals are checked in the browser, and a forged one is called out', as
   await page.getByLabel('Launchpad').selectOption('stackup');
   await expect(page.locator('.mint-card')).toHaveCount(1);
 });
+
+test('without WebGL a flat drawing takes the place of the glass', async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type === 'webgl2' ? null : (original as (...a: unknown[]) => unknown).call(this, type, ...rest);
+    } as never;
+  });
+  for (const path of ['/', '/activity', '/wallet', '/coins', '/token', '/about']) {
+    await page.goto(path);
+    await expect(page.locator('.scene-flat svg')).toBeVisible();
+  }
+});

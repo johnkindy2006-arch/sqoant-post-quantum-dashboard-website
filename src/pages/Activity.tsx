@@ -18,7 +18,7 @@ export function Activity() {
   return (
     <>
       <div className="intro has-spot">
-        <SceneSpot />
+        <SceneSpot path="/activity" />
         <h1>Test-cluster activity</h1>
         <p className="lead">These transactions happen on Edgenet, a public Solana cluster for trying post-quantum signatures. None of them are on mainnet, and none move real money.</p>
       </div>

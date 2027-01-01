@@ -285,6 +285,7 @@ export function startScene(canvas: HTMLCanvasElement, path: string, still: boole
   const onLost = () => {
     dead = true;
     canvas.style.visibility = 'hidden';
+    document.documentElement.toggleAttribute('data-no-scene', true);
   };
   const ro = new ResizeObserver(onResize);
   ro.observe(canvas);
