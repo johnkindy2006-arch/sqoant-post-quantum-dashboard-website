@@ -139,6 +139,17 @@ test.describe('touch', () => {
     await expect(h1(page)).toHaveText(PAGES[1][1]);
   });
 
+  test('quick swipes in a row each turn a page, with no waiting between them', async ({ page }) => {
+    await page.goto('/');
+    for (const [, title] of PAGES.slice(1, 4)) {
+      await swipe(page, [330, 420], [210, 421], { steps: 4 });
+      await expect(h1(page)).toHaveText(title, { timeout: 400 });
+    }
+    await page.waitForTimeout(400);
+    await expect(page.locator('.leaving')).toHaveCount(0);
+    expect(await shift(page, 'main.page')).toBe(0);
+  });
+
   test('swiping past the first page goes nowhere', async ({ page }) => {
     await page.goto('/');
     await swipe(page, [60, 200], [360, 202]);

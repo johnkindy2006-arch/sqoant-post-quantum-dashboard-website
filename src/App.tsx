@@ -5,7 +5,7 @@ import { SubNav } from './components/SubNav.tsx';
 import { TransitionLink } from './components/TransitionLink.tsx';
 import { isFlick, prefersReducedMotion, useSwipe } from './lib/motion.ts';
 import { pageIndex, pages } from './lib/pages.ts';
-import { captureLeavingPage, playEnter } from './lib/transition.ts';
+import { captureLeavingPage, finishSlide, playEnter } from './lib/transition.ts';
 import { About } from './pages/About.tsx';
 import { Activity } from './pages/Activity.tsx';
 import { Home } from './pages/Home.tsx';
@@ -25,6 +25,9 @@ function Nav({ current }: { current: number }) {
     </nav>
   );
 }
+
+/** How much of the screen a slow drag must cover to turn the page. A flick needs less. */
+const PAGE_SWIPE = 0.22;
 
 function NotFound() {
   return (
@@ -94,26 +97,31 @@ export function App() {
     // At the first and last page there is nowhere to go, so the page only gives a little.
     const x = to ? dx : dx * 0.22;
     if (el) {
-      el.style.transition = settle && !prefersReducedMotion() ? 'transform .32s cubic-bezier(.2,.8,.2,1)' : 'none';
+      el.style.transition = settle && !prefersReducedMotion() ? 'transform .22s cubic-bezier(.2,.8,.2,1)' : 'none';
       el.style.transform = x ? `translate3d(${x}px,0,0)` : '';
     }
     if (hint) {
-      const progress = Math.min(1, Math.abs(dx) / (window.innerWidth * 0.28));
+      const progress = Math.min(1, Math.abs(dx) / (window.innerWidth * PAGE_SWIPE));
       hint.textContent = to?.name ?? hint.textContent;
       hint.dataset.side = dx < 0 ? 'right' : 'left';
       hint.dataset.ready = String(progress === 1);
-      hint.style.opacity = to && dx ? String(progress) : '0';
+      // The label slides out from the edge of the screen and is whole once letting go would turn the page.
+      const hidden = to && dx ? `${(1 - progress) * 100}%` : '100%';
+      hint.style.clipPath = dx < 0 ? `inset(0 0 0 ${hidden} round 14px 0 0 14px)` : `inset(0 ${hidden} 0 0 round 0 14px 14px 0)`;
     }
     document.documentElement.style.setProperty('--drag', to ? String(-x / window.innerWidth) : '0');
   };
 
   useSwipe(stage, {
     ignore: '[data-deck], [data-no-swipe], input, textarea',
-    onMove: (dx) => drag(dx),
+    onMove(dx) {
+      finishSlide();
+      drag(dx);
+    },
     onEnd(dx, velocity) {
       const to = neighbour(dx);
-      if (to && isFlick(dx, velocity, window.innerWidth)) {
-        captureLeavingPage(dx, true);
+      if (to && isFlick(dx, velocity, window.innerWidth, PAGE_SWIPE, 0.25)) {
+        captureLeavingPage(dx, true, velocity);
         drag(0);
         void navigate(to.path);
       } else {

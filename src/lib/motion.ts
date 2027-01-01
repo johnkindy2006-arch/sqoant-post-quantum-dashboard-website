@@ -15,10 +15,10 @@ export function useReducedMotion(): boolean {
 
 const easeOut = (t: number) => 1 - (1 - t) ** 4;
 
-/** Eases toward `target`. Returns it at once under reduced motion. */
-export function useTween(target: number, ms = 900): number {
+/** Eases from `start` toward `target`. Returns it at once under reduced motion. */
+export function useTween(target: number, ms = 900, start = 0): number {
   const reduced = useReducedMotion();
-  const [value, setValue] = useState(reduced ? target : 0);
+  const [value, setValue] = useState(reduced ? target : start);
   const current = useRef(value);
   useEffect(() => {
     const from = current.current;
@@ -123,5 +123,5 @@ export function useSwipe(ref: RefObject<HTMLElement | null>, handlers: SwipeHand
   }, [ref]);
 }
 
-export const isFlick = (dx: number, velocity: number, width: number) =>
-  Math.abs(dx) > width * 0.28 || (Math.abs(velocity) > 0.4 && Math.sign(velocity) === Math.sign(dx));
+export const isFlick = (dx: number, velocity: number, width: number, distance = 0.28, speed = 0.4) =>
+  Math.abs(dx) > width * distance || (Math.abs(velocity) > speed && Math.sign(velocity) === Math.sign(dx));

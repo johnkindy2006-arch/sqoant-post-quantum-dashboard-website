@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useReducedMotion } from '../lib/motion.ts';
+import { isSliding } from '../lib/transition.ts';
 
 const COLS = 34;
 const ROWS = 20;
@@ -74,7 +75,7 @@ export function Lattice() {
       }
     };
     const loop = (time: number) => {
-      draw(time);
+      if (!isSliding()) draw(time);
       frame = requestAnimationFrame(loop);
     };
     const update = () => {

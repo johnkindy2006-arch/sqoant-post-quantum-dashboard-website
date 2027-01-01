@@ -9,6 +9,6 @@ import { ErrorBoundary } from './components/ErrorBoundary.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <ErrorBoundary><BrowserRouter><App /></BrowserRouter></ErrorBoundary>
+    <ErrorBoundary><BrowserRouter useTransitions={false}><App /></BrowserRouter></ErrorBoundary>
   </StrictMode>,
 );

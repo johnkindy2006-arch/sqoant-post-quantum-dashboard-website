@@ -11,7 +11,7 @@ const LARGEST = Math.max(...schemes.map((s) => s.signature));
 export function ByteField() {
   const [id, setId] = useState('ml-dsa-44');
   const scheme = schemes.find((s) => s.id === id)!;
-  const count = Math.round(useTween(scheme.signature, 700));
+  const count = Math.round(useTween(scheme.signature, 700, scheme.signature));
   const canvas = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
 

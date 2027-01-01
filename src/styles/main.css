@@ -70,7 +70,7 @@ main:focus { outline: none; }
 .nav-thumb {
   position: absolute; inset: 0 auto 0 0; width: 20%; border-radius: 10px;
   background: linear-gradient(100deg, rgba(122, 77, 255, 0.42), rgba(63, 125, 255, 0.42)); box-shadow: inset 0 0 0 1px rgba(170, 180, 255, 0.3);
-  transform: translateX(calc((var(--i) + var(--drag)) * 100%)); transition: transform 0.38s var(--ease);
+  transform: translateX(calc((var(--i) + var(--drag)) * 100%)); transition: transform 0.24s var(--ease);
 }
 .status-bar { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px var(--pad); font-size: 0.92rem; font-weight: 550; color: #ffe3b8; background: rgba(255, 178, 66, 0.08); border-bottom: 1px solid rgba(255, 200, 119, 0.2); text-align: center; }
 .status-bar i { flex: none; width: 9px; height: 9px; border: 2px solid var(--warn); border-radius: 50%; }
@@ -81,11 +81,11 @@ main:focus { outline: none; }
 .page-copy { pointer-events: none; }
 .leaving { position: fixed; inset: 0; z-index: 10; overflow: hidden; pointer-events: none; contain: strict; }
 .peek {
-  position: fixed; top: 46%; z-index: 15; padding: 12px 20px; border-radius: 12px; opacity: 0; pointer-events: none;
-  color: var(--ink); font-weight: 650; background: var(--surface-2); border: 1px solid var(--line-strong); transition: background 0.15s, opacity 0.15s;
+  position: fixed; top: 46%; z-index: 15; padding: 14px 18px; clip-path: inset(0 0 0 100%); pointer-events: none;
+  color: var(--ink); font-weight: 650; background: var(--surface-2); transition: background 0.12s;
 }
-.peek[data-side='right'] { right: 14px; }
-.peek[data-side='left'] { left: 14px; }
+.peek[data-side='right'] { right: 0; border-radius: 14px 0 0 14px; }
+.peek[data-side='left'] { left: 0; border-radius: 0 14px 14px 0; }
 .peek[data-ready='true'] { background: #4a49dd; }
 .intro { display: grid; gap: 18px; justify-items: start; max-width: 860px; }
 .section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; min-width: 0; }
@@ -368,6 +368,8 @@ fieldset { min-width: 0; margin: 0; }
 }
 @keyframes settle { from { translate: 0 34px; scale: 0.975; } }
 @keyframes dot { from { transform: scale(0.3); } }
+/* After a swipe the page arrives finished, so nothing else moves while it slides. */
+.is-swiped :is(.hero-copy, .intro) > *, .is-swiped .unit, .is-swiped .column i, .is-swiped .share .meter i { animation: none; }
 .leaving *, .leaving *::before, .leaving *::after { animation: none !important; }
 
 /* About */
