@@ -4,15 +4,16 @@ const PAGES = [
   ['/', 'Solana’s post-quantum countdown.'],
   ['/activity', 'Test-cluster activity'],
   ['/wallet', 'Has this wallet recorded a backup key?'],
+  ['/coins', 'Coins with a post-quantum seal'],
   ['/token', 'The Sqoant token is not live yet.'],
   ['/about', 'Post-quantum signatures, in plain words'],
 ] as const;
-const NAMES = ['Home', 'Activity', 'Wallet', 'Token', 'About'];
+const NAMES = ['Home', 'Activity', 'Wallet', 'Coins', 'Token', 'About'];
 const h1 = (page: Page) => page.locator('main.page:not(.page-copy) h1');
 
 // Every test runs offline against the saved snapshot, so results do not depend on the cluster.
 test.beforeEach(async ({ page }) => {
-  await page.route(/edgenet\.solana\.com|raw\.githubusercontent\.com/, (r) => r.abort());
+  await page.route(/edgenet\.solana\.com|raw\.githubusercontent\.com|api\.stackup\.fun|glowpad\.app/, (r) => r.abort());
 });
 
 /** A real touch gesture through the browser's input pipeline. */

@@ -19,6 +19,7 @@ export const navIcons: Record<string, ReactNode> = {
   '/': <Icon><circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2M9.5 2.5h5" /></Icon>,
   '/activity': <Icon><path d="M4 20V11M9.3 20V5M14.7 20v-6M20 20V8" /></Icon>,
   '/wallet': <Icon><circle cx="8" cy="14" r="4.5" /><path d="m11.3 10.7 8-8M16 6l3 3" /></Icon>,
+  '/coins': <Icon><circle cx="9" cy="10" r="6" /><path d="M13.500 5.800a6 6 0 1 1-5 10.100" /></Icon>,
   '/token': <Icon><path d="m12 3 8 4.6v8.8L12 21l-8-4.6V7.6z" /><circle cx="12" cy="12" r="2.6" /></Icon>,
   '/about': <Icon><path d="M4 5.5C7 4 10 4.5 12 6c2-1.500 5-2 8-.5V19c-3-1.500-6-1-8 .5-2-1.500-5-2-8-.5zM12 6v13.500" /></Icon>,
 };

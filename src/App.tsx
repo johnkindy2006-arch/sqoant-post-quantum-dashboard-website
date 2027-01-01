@@ -9,6 +9,7 @@ import { pageIndex, pages } from './lib/pages.ts';
 import { captureLeavingPage, finishSlide, playEnter } from './lib/transition.ts';
 import { About } from './pages/About.tsx';
 import { Activity } from './pages/Activity.tsx';
+import { Coins } from './pages/Coins.tsx';
 import { Home } from './pages/Home.tsx';
 import { Token } from './pages/Token.tsx';
 import { Wallet } from './pages/Wallet.tsx';
@@ -149,6 +150,7 @@ export function App() {
             <Route path="/" element={<Home />} />
             <Route path="/activity" element={<Activity />} />
             <Route path="/wallet" element={<Wallet />} />
+            <Route path="/coins" element={<Coins />} />
             <Route path="/token" element={<Token />} />
             <Route path="/about" element={<About />} />
             <Route path="*" element={<NotFound />} />

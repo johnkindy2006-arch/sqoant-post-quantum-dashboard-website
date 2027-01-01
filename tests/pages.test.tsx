@@ -26,7 +26,7 @@ afterEach(() => {
 });
 
 describe('every page', () => {
-  it.each(['/', '/activity', '/wallet', '/token', '/about'])('%s says post-quantum is not live on mainnet, and is not endorsed', (path) => {
+  it.each(['/', '/activity', '/wallet', '/coins', '/token', '/about'])('%s says post-quantum is not live on mainnet, and is not endorsed', (path) => {
     open(path);
     expect(screen.getByText('Post-quantum signatures are not live on Solana mainnet yet.')).toBeVisible();
     expect(screen.getByText(/not affiliated with or endorsed by Solana, the Solana Foundation, or Anza/)).toBeInTheDocument();

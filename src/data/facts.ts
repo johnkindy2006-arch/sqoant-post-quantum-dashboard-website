@@ -29,6 +29,10 @@ export const sources = {
   registry: { label: 'solana-program/pq-key-registry', url: 'https://github.com/solana-program/pq-key-registry' },
   edgenet: { label: 'Edgenet public RPC', url: 'https://edgenet.solana.com' },
   anza: { label: 'Anza, 3 Dec 2026', url: 'https://www.anza.xyz/blog/solanas-post-quantum-path-in-the-ai-era' },
+  stackup: { label: 'StackUp read API', url: 'https://stackup.fun/docs' },
+  glowpad: { label: 'Glowpad', url: 'https://glowpad.app/coins' },
+  pokos: { label: 'Pokos Labs', url: 'https://pokoslabs.pro/' },
+  oathpad: { label: 'Oathpad docs', url: 'https://www.oathpad.space/docs' },
   fips204: { label: 'NIST FIPS 204', url: 'https://csrc.nist.gov/pubs/fips/204/final' },
 } satisfies Record<string, Source>;
 

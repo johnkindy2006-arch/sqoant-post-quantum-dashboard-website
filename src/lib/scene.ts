@@ -1,8 +1,8 @@
 import { isSliding } from './transition.ts';
 
 /** One glass shape per page. The order matches `shape()` in the shader. */
-export const SHAPES: Record<string, number> = { '/': 0, '/activity': 1, '/wallet': 2, '/token': 3, '/about': 4 };
-const ORB = 5;
+export const SHAPES: Record<string, number> = { '/': 0, '/activity': 1, '/wallet': 2, '/token': 3, '/about': 4, '/coins': 5 };
+const ORB = 6;
 
 const VERTEX = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
@@ -87,6 +87,13 @@ float shape(int s, vec3 p){
     vec3 a = abs(p);
     float rx = max(length(q.yz) - .035, a.x - g), ry = max(length(q.xz) - .035, a.y - g), rz = max(length(q.xy) - .035, a.z - g);
     return min(d, min(rx, min(ry, rz)));
+  }
+  if (s == 5) {
+    float a = length(p.xy), d = smax(a - .76, abs(p.z) - .15, .1);
+    d = smax(d, -max(abs(a - .58) - .035, .1 - abs(p.z)), .03);
+    d = smin(d, hex(p, .3, .19, .05), .04);
+    for (int i = 0; i < 3; i++) { float t = uTime*.5 + float(i)*2.094; d = min(d, length(p - vec3(cos(t)*.98, sin(t*.9)*.5, sin(t)*.98)) - .085); }
+    return d;
   }
   return length(p) - .78;
 }

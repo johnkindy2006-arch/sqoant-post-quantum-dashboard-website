@@ -17,7 +17,7 @@ export function withFallback<T>(live: LiveState<T>, fallback: { data: T; at: num
   return { data: fallback.data, freshness: { kind: 'snapshot', at: fallback.at, loading: live.loading && !live.failed } };
 }
 
-function Badge({ freshness: f, label }: { freshness: Freshness; label?: string }) {
+export function Badge({ freshness: f, label }: { freshness: Freshness; label?: string }) {
   if (label) return <span className="badge badge-snap">{label}</span>;
   if (f.kind === 'live') return <span className={`badge ${f.stale ? 'badge-snap' : 'badge-live'}`}>{f.stale ? 'Last reading' : 'Live'}</span>;
   if (f.kind === 'none') return <span className="badge badge-snap">{f.loading ? 'Checking' : 'Unavailable'}</span>;
@@ -25,7 +25,7 @@ function Badge({ freshness: f, label }: { freshness: Freshness; label?: string }
   return <span className={`badge badge-snap ${f.loading ? 'is-loading' : ''}`}>{f.loading ? 'Snapshot, connecting' : 'Snapshot'}</span>;
 }
 
-function updatedText(f: Freshness): string {
+export function updatedText(f: Freshness): string {
   if (f.kind === 'published') return `Checked ${formatDay(f.checked)}`;
   if (f.kind === 'none') return f.loading ? 'Checking now' : 'No reading yet';
   return `${f.kind === 'live' ? 'Updated' : 'Saved'} ${formatStamp(f.at)}`;

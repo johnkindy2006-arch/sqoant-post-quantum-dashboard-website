@@ -1,7 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.route(/edgenet\.solana\.com|raw\.githubusercontent\.com/, (r) => r.abort());
+  await page.route(/edgenet\.solana\.com|raw\.githubusercontent\.com|api\.stackup\.fun|glowpad\.app/, (r) => r.abort());
 });
 const sub = (page: import('@playwright/test').Page) => page.getByRole('navigation', { name: 'On this page' });
 
@@ -75,7 +76,7 @@ test('the block stream says so when it cannot connect', async ({ page }) => {
 
 test('no section overflows on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of ['/', '/activity', '/wallet', '/token', '/about']) {
+  for (const path of ['/', '/activity', '/wallet', '/coins', '/token', '/about']) {
     await page.goto(path);
     if (path === '/about') await page.getByRole('button', { name: 'Make keys and sign' }).click();
     await page.waitForTimeout(250);
@@ -104,4 +105,19 @@ test('live panels recover on their own after an outage', async ({ page }) => {
   });
   await page.clock.runFor(16_000);
   await expect(page.getByText('Live', { exact: true }).first()).toBeVisible();
+});
+
+test('coin seals are checked in the browser, and a forged one is called out', async ({ page }) => {
+  const real = JSON.parse(readFileSync('tests/fixtures/seals.json', 'utf8')) as Record<string, Record<string, string>>;
+  await page.route('https://api.stackup.fun/**', (r) => r.fulfill({ json: r.request().url().includes('/receipt') ? real.stackupReceipt : [real.stackupCoin], headers: { 'access-control-allow-origin': '*' } }));
+  const seal = { ...real.glowpadSeal, message: real.glowpadSeal!.message!.replace(/.$/, (c) => (c === '0' ? '1' : '0')) };
+  await page.route('https://glowpad.app/**', (r) => r.fulfill({ json: r.request().url().includes('/quantum/') ? seal : [real.glowpadCoin], headers: { 'access-control-allow-origin': '*' } }));
+  await page.goto('/coins');
+  await expect(page.getByText('Seal checks out')).toHaveCount(1);
+  await expect(page.getByText('Signature doesn’t match')).toHaveCount(1);
+  await expect(page.getByRole('heading', { name: '1 of 2 seals check out.' })).toBeVisible();
+  await page.getByText('What was checked').first().click();
+  await expect(page.getByText('Not checked').first()).toBeVisible();
+  await page.getByLabel('Launchpad').selectOption('stackup');
+  await expect(page.locator('.mint-card')).toHaveCount(1);
 });

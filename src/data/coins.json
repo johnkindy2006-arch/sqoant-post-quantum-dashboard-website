@@ -1,0 +1,994 @@
+{
+ "takenAt": 1798795886977,
+ "coins": [
+  {
+   "pad": "stackup",
+   "mint": "21Lzik2GQwujTzBrxGP8PGjhCN452NXFE6wR8n5stACk",
+   "creator": "AYv98ivCcZCUzFPbnGT44qyZ2no7B8zbcmqviZm2kR8P",
+   "name": "Quantum Inu",
+   "symbol": "QI",
+   "tx": "2GL6ybDiUb1mBg1aSxCq6g8L9uqavNbBhjY7VwDCE4cnoXCurobpPjCy7DnvSoUDg56kYc6Tthy4tqqmXtVVGs3p",
+   "launchedAt": 1798667645000,
+   "mcapSol": 54.34400414930152,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "12ozvv3MAmKYj2n3a9kMnDD7rz7L8nxNhoHzxE2STack",
+   "creator": "Ae3TCo386mPU28rUuyXZXt1W4uYoaqzvyHT5TvZ9NSg5",
+   "name": "Quantum Inu",
+   "symbol": "QI",
+   "tx": "2fceSWK7ebiVbHPTGUFnd1394LvUMkEEx3Ay5Xrh6ZE5NqTXosfrb3bbd2VvXUQapaJg4SXcZ5vYS2SZDVFEnz2r",
+   "launchedAt": 1798666022000,
+   "mcapSol": 69.10431529359178,
+   "volumeSol": 3.203531154
+  },
+  {
+   "pad": "stackup",
+   "mint": "DFFpBQRys5yyWe4n9UcZ1FsiVaHNLYtSVLwU6UjSTACk",
+   "creator": "Ae3TCo386mPU28rUuyXZXt1W4uYoaqzvyHT5TvZ9NSg5",
+   "name": "SockCoin",
+   "symbol": "SOCK",
+   "tx": "2ExpEChw9Y2FsFzWogKgfSYkju2H56cdDvU5Q4aETFxxw3MqaL4n7GxM1FtyZX9kCHuLT5vV8qGap13mpkYGNZCj",
+   "launchedAt": 1798665641000,
+   "mcapSol": 51.49214968478853,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "CeAc54KskLmiM7Rv7J1JCFnsnmRmGwaUTNTPWAbstaCk",
+   "creator": "AdMiZBdQMBHTZJ6wDNzDh1F13omo6Rg1LWVoCv6rgzTv",
+   "name": "Quantim Inu",
+   "symbol": "QI",
+   "tx": "7kHvaPopcW4PfbhHR2Y2pMXQ2HuptFjCHhaNGjSvRmrijnvEHKyGfJBwXshkDJF8yEgNXjg2pT3XspV7YxvRcuW",
+   "launchedAt": 1798665528000,
+   "mcapSol": 52.813220402068765,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "2owGu3CwBytNqvqjrK6v7aDS4RkUkemzWWhEa2JSTack",
+   "creator": "Ae3TCo386mPU28rUuyXZXt1W4uYoaqzvyHT5TvZ9NSg5",
+   "name": "Quantum Goo",
+   "symbol": "GOO",
+   "tx": "4aLfqy1NsUAstpVD6G9HdbUYNq7ft7Rpr9aF7RfB3XRdAA67VMFLRr33MfZs5KTMqmUZ7rNie4LDxuynDfmYjXUw",
+   "launchedAt": 1798664767000,
+   "mcapSol": 52.11781734875089,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "2zbPc7DTNT8h44QTcsU5Z6gFSkZSZDL5RGXav4gstaCk",
+   "creator": "En3xiZYD7nzTQH3WxwktpgqVX4wbrp3Ut2F4i9aYmTCc",
+   "name": "HandsOn Test 5969",
+   "symbol": "HTEST",
+   "tx": "5XGFWke7iGAKjc6ot8rtgG8Dh1q4zNT9eVa4X3j21BWBqz9VYKsTmmAbPfwEggrqYdiN9gupwL27mBrt6rTS1Ckr",
+   "launchedAt": 1798475541000,
+   "mcapSol": 51.29856095403287,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "2awqEh4NAzroUUK9XJqfnt79zAYri5xnMFBK995StACk",
+   "creator": "GqcaPtS1WYexw6xLkYUqQiBMNAr9TrTHBjRr3mNAWXWD",
+   "name": "Fatstack",
+   "symbol": "Fatstack",
+   "tx": "3yRopp4PMRX788Dt1nCt85CUw9bW1ZQen56ZLR3HiHcT6eL9UXWEDR1NTZzoWcUEFs2qJQfa82r1U6KsjmrKf9Q8",
+   "launchedAt": 1798172269000,
+   "mcapSol": 51.30551704734768,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "EicNWz5ZEjmRente9rBgy5h6f9tUV2C8WMQQ3rLSTAck",
+   "creator": "6anQiL7BR584vJpF3hf2pHRpdbr1ATmfthHhcu7cv1Sz",
+   "name": "Stack Inu",
+   "symbol": "SI",
+   "tx": "5xNf8mdERPfW1xumhcxEHbKq1Vupou4fRgWZGsLU46J4fwCfwYkcKKPzQsWC7EuxP6s2PqW2edPrCpFuV5txwS8o",
+   "launchedAt": 1798170859000,
+   "mcapSol": 50.22398756959446,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "4psDeK1j4zDCAWDiE7FnhZxF6GBNTkWUJ24cGREstACk",
+   "creator": "6anQiL7BR584vJpF3hf2pHRpdbr1ATmfthHhcu7cv1Sz",
+   "name": "stackcat",
+   "symbol": "SCAT",
+   "tx": "4wd1pfms9Mnqhff4i1pbv3PVeVEeasJ9xYCcDbR6spo7S9Aoi7Pni9MEHrvMHvHpwUeVohaX9dpcruhcjN4VLtZ",
+   "launchedAt": 1798157326000,
+   "mcapSol": 74.54766416068905,
+   "volumeSol": 0.461849092
+  },
+  {
+   "pad": "stackup",
+   "mint": "5zRTJJWZyLj5UFc2vf9XDRXoKdDrENyap1EQUaSTAcK",
+   "creator": "6anQiL7BR584vJpF3hf2pHRpdbr1ATmfthHhcu7cv1Sz",
+   "name": "STACKCAT",
+   "symbol": "SCAT",
+   "tx": "Jn9np54G4DcPdYDK9NFyomowZQThnTKnEUp9UERufmNWYp4riia935n3sgY6aekUiLEU2DiQu4WMnpitvazCBut",
+   "launchedAt": 1798157262000,
+   "mcapSol": 51.55319299345542,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "UgBfgBsun2Yd6SrRax7ffcTwD1BDqjWVDZ8rSGstack",
+   "creator": "ETQGyy9Lce5JucdFtPHgahJAV6s7qd7T41Zsb95R6YmC",
+   "name": "KCATS",
+   "symbol": "KCATS",
+   "tx": "yL9EJ3boymGD33By9WxT5PBpDPvMc3nH3wkZ24ETGjmFhUkfpDweMLXUzsh7U3GYfv5TXhVKpANYL6sKwxTbiLc",
+   "launchedAt": 1798157078000,
+   "mcapSol": 51.64101906380025,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "4MSh7Awd9EHSaM48iThV9v2sEWouTaWtQ6xoudySTAcK",
+   "creator": "6anQiL7BR584vJpF3hf2pHRpdbr1ATmfthHhcu7cv1Sz",
+   "name": "stackcat",
+   "symbol": "SCAT",
+   "tx": "56xu1xHqt5DUUzH9peikUreJcP3Uvwr2yAb3yNsaS8Kc8nLKZ3tEqWSSpUuFdawVkkgNmEfytB3hggstaakPP884",
+   "launchedAt": 1798156284000,
+   "mcapSol": 56.18736150135128,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "7feRcnBrt1wBmDW49Ci4qTFQA5H94cxq7bkTWdWSTaCK",
+   "creator": "4JUovKSSsGV2m3hLpMo7PzgR9PsVQXmUai19PcsmpZJy",
+   "name": "HODL",
+   "symbol": "HODL",
+   "tx": "2qzvejp8hGKRuDpgyz6NxcthQzhimHda465K8dDYUhgvTLrAyEQCEeTnoRGAWTtsWVevfV699JHixq9MC91nUhkc",
+   "launchedAt": 1798153147000,
+   "mcapSol": 52.52510287880655,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "HCEBGQZkWtjJi9rFK7Fr82fnuWUpmzMJwXgUXT8STaCk",
+   "creator": "29ngqukHgRxfV3mLBSLBpQiwjB7T3UrxfE4VUiyBrrtJ",
+   "name": "CreamCoin",
+   "symbol": "CREAM",
+   "tx": "BvYYfns8pnfY6MihaCTwGBSoiKgqPSQHPbS8ihRPDwMtgHDk7rihDMFXUCQEoF9RTYXrfHwCsZrjU9fgMT7eh3A",
+   "launchedAt": 1798153135000,
+   "mcapSol": 51.4871215390109,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "G4MVDf73n7SjQTAZvn6daFgTZXihWjn7NsrifGNStACK",
+   "creator": "5Cv8bZdCiYrU6PBHUPfYoF1YAmpdPiYvAevvADpUwASX",
+   "name": "STACK CAT",
+   "symbol": "SCAT",
+   "tx": "2aspuxgmhW1viN8DAjK7zjp28gksdjXB9CbiooRkVHd5ZYTtd8e5iXoZYr5AxEsWc6MXGitiMyB2N2r89PHfxR6F",
+   "launchedAt": 1798153120000,
+   "mcapSol": 51.749324969176335,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "676ZbutxNT8rB86CHgGFeWiqXUfzNfs5ug2NGvWStaCk",
+   "creator": "8B4VV5PEFfNWJF8bXWDf8LWbEbtsdGaF8R2mmj1YK7Xv",
+   "name": "stackupcat",
+   "symbol": "stackupcat",
+   "tx": "61TFJYG5MRF8sRAUtCrKLezzoe3jJKtjrvn9SMkSeLUhTiLJeR5Y2Nj2trJVLQFgw91PzgKNbp5KVKZJQMWqiymh",
+   "launchedAt": 1798153098000,
+   "mcapSol": 51.63466357369657,
+   "volumeSol": 0
+  },
+  {
+   "pad": "stackup",
+   "mint": "4qz4JjW7zv8mr1PT3o7szqSce72gFz8vuAaZMBQstack",
+   "creator": "8wg1ThVc2w97uJmG1whqu6AeGEcxtUvFcEXiwx7U3m3L",
+   "name": "stackup",
+   "symbol": "STACK",
+   "tx": "2DWep4se4N6Z9b9FQxZEgSMdRr4BDYyFniGib6no6ZnVRFBmWvET9xs4jkz3eS71zWZ4RJHEhzo92SMP1ZxFtwYp",
+   "launchedAt": 1798153024000,
+   "mcapSol": 377.86038438469546,
+   "volumeSol": 86.143046294
+  },
+  {
+   "pad": "glowpad",
+   "mint": "FHbJ41uFz9qkRakepM1XgzZTf9cvqLvLqqTuY9hedYxx",
+   "creator": "7vEyZtiB7VDp61FzhZhqmL11ZWV783ZhsBy5FqRaoVJG",
+   "name": "Post Quantum Cat",
+   "symbol": "PQC",
+   "tx": "4zymPArn6QSTRNJDUoBhetkMtbiEaxq1QBadwPB8gppiiGGyH4UpRUGxYQgZ3YuGwbzULhgxzeabZ9rGwsuM11N6",
+   "launchedAt": 1798740232000,
+   "mcapSol": 27.95912120785388,
+   "volumeSol": 35.315202164
+  },
+  {
+   "pad": "glowpad",
+   "mint": "EsTDBzbAda39BLDsr1xbDty1D6rJnhAR63oy9fPvFddQ",
+   "creator": "CCxRCDcfWqWWLtE466xnhUUthG49oKrf1aRttRs6kXrp",
+   "name": "Glow Pepe",
+   "symbol": "GPEPE",
+   "tx": "5n4TW65KuV3mmzYArH3cxWZP8wZaLgwDzH25YyVqovyoEuPR2QQXJ8dgQbNCAnGJv3tBGV82Z9eQShiXnSdE9CU7",
+   "launchedAt": 1798740069000,
+   "mcapSol": 27.959121204126102,
+   "volumeSol": 16.8650825
+  },
+  {
+   "pad": "glowpad",
+   "mint": "wimic2RLNh9wGr8DB7RAQGCGHYPR4gYR2Wdp6rMYT7f",
+   "creator": "57ZWS7KRX2ZFSdW2T2cMoarzeGcJ6kBWsijyKyvkcQtE",
+   "name": "glow inu",
+   "symbol": "GINU",
+   "tx": "MjDyg2nEBHb3u9N2JcB8fcizJE3McWyiMU7ffaEADwD7s69136R9hQWaysQ5VJ6aCkVgitv4aEzG5oKHBZXfNWw",
+   "launchedAt": 1798736783000,
+   "mcapSol": 29.467206109169815,
+   "volumeSol": 32.270770593
+  },
+  {
+   "pad": "glowpad",
+   "mint": "5LX5tri3kReLtqfrQpmpWjjdGWKdRMQMEgK9P2uyUHkt",
+   "creator": "57ZWS7KRX2ZFSdW2T2cMoarzeGcJ6kBWsijyKyvkcQtE",
+   "name": "glowing cat",
+   "symbol": "GCAT",
+   "tx": "AqknCy5m3xkYq65JXLtDA2Vz57FVJStz7gq7VUsiivJsAR7Bpx34eFVDL9axvT7jDJkvXpsWf3bshAze7doFZXo",
+   "launchedAt": 1798736479000,
+   "mcapSol": 28.05597922552996,
+   "volumeSol": 255.458861341
+  }
+ ],
+ "seals": {
+  "21Lzik2GQwujTzBrxGP8PGjhCN452NXFE6wR8n5stACk": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798667657000,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "12ozvv3MAmKYj2n3a9kMnDD7rz7L8nxNhoHzxE2STack": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798666066000,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "DFFpBQRys5yyWe4n9UcZ1FsiVaHNLYtSVLwU6UjSTACk": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798665646000,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "CeAc54KskLmiM7Rv7J1JCFnsnmRmGwaUTNTPWAbstaCk": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798665556000,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "2owGu3CwBytNqvqjrK6v7aDS4RkUkemzWWhEa2JSTack": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798664867000,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "2zbPc7DTNT8h44QTcsU5Z6gFSkZSZDL5RGXav4gstaCk": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540842000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "2awqEh4NAzroUUK9XJqfnt79zAYri5xnMFBK995StACk": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540842000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "EicNWz5ZEjmRente9rBgy5h6f9tUV2C8WMQQ3rLSTAck": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540841000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "4psDeK1j4zDCAWDiE7FnhZxF6GBNTkWUJ24cGREstACk": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540841000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "5zRTJJWZyLj5UFc2vf9XDRXoKdDrENyap1EQUaSTAcK": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540841000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "UgBfgBsun2Yd6SrRax7ffcTwD1BDqjWVDZ8rSGstack": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798541339000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "4MSh7Awd9EHSaM48iThV9v2sEWouTaWtQ6xoudySTAcK": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798541781000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "7feRcnBrt1wBmDW49Ci4qTFQA5H94cxq7bkTWdWSTaCK": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798541780000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "HCEBGQZkWtjJi9rFK7Fr82fnuWUpmzMJwXgUXT8STaCk": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540839000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "G4MVDf73n7SjQTAZvn6daFgTZXihWjn7NsrifGNStACK": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540838000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "676ZbutxNT8rB86CHgGFeWiqXUfzNfs5ug2NGvWStaCk": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540837000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "4qz4JjW7zv8mr1PT3o7szqSce72gFz8vuAaZMBQstack": {
+   "verdict": "valid",
+   "scheme": "ML-DSA-44",
+   "signedAt": 1798540836000,
+   "late": true,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with StackUp’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name and ticker",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction ID",
+     "state": "pass"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "FHbJ41uFz9qkRakepM1XgzZTf9cvqLvLqqTuY9hedYxx": {
+   "verdict": "valid",
+   "scheme": "Falcon-512",
+   "signedAt": null,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with Glowpad’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Made for Solana mainnet",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name, ticker and fees: Glowpad doesn’t say how it encodes them",
+     "state": "skip"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "EsTDBzbAda39BLDsr1xbDty1D6rJnhAR63oy9fPvFddQ": {
+   "verdict": "valid",
+   "scheme": "Falcon-512",
+   "signedAt": null,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with Glowpad’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Made for Solana mainnet",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name, ticker and fees: Glowpad doesn’t say how it encodes them",
+     "state": "skip"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "wimic2RLNh9wGr8DB7RAQGCGHYPR4gYR2Wdp6rMYT7f": {
+   "verdict": "valid",
+   "scheme": "Falcon-512",
+   "signedAt": null,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with Glowpad’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Made for Solana mainnet",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name, ticker and fees: Glowpad doesn’t say how it encodes them",
+     "state": "skip"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  },
+  "5LX5tri3kReLtqfrQpmpWjjdGWKdRMQMEgK9P2uyUHkt": {
+   "verdict": "valid",
+   "scheme": "Falcon-512",
+   "signedAt": null,
+   "late": false,
+   "checks": [
+    {
+     "label": "Signature",
+     "state": "pass"
+    },
+    {
+     "label": "Signed with Glowpad’s known key",
+     "state": "pass"
+    },
+    {
+     "label": "Made for Solana mainnet",
+     "state": "pass"
+    },
+    {
+     "label": "Mint address",
+     "state": "pass"
+    },
+    {
+     "label": "Creator",
+     "state": "pass"
+    },
+    {
+     "label": "Name, ticker and fees: Glowpad doesn’t say how it encodes them",
+     "state": "skip"
+    },
+    {
+     "label": "Launch transaction on Solana",
+     "state": "skip"
+    }
+   ]
+  }
+ }
+}

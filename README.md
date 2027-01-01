@@ -41,10 +41,12 @@ The link preview image is `public/social-card.png`; `npm run social-card` redraw
 | Edgenet totals and 12-hour chart | Live, every 30 seconds | `https://edgenet.solana.com` |
 | ML-DSA-44 count | Live sample, every 10 minutes | About 160 transactions spread evenly over the last 12 hours' transactions; each signature is classified by its size |
 | Block stream | Live, every 5 seconds, only while it is on screen and not paused | Newest Edgenet blocks. There is no snapshot of it |
+| Coin lists | Live, every minute | StackUp's documented read API and Glowpad's public API |
+| Launch seals | Fetched once per visit and verified in the browser (`src/lib/seals.ts`) | The same two APIs, against the keys pinned in `src/data/launchpad-keys.ts` |
 | Registry status | Live, every 10 minutes | `PROGRAM_ID` in `solana-program/pq-key-registry` |
 | Roadmap, scheme sizes, explanations | Published, with a check date | `src/data/facts.ts` |
 
-If Edgenet can't be reached, panels show `src/data/snapshot.json` with its date. Refresh it with `npm run snapshot`. After editing `src/data/facts.ts`, update `FACTS_CHECKED`. If Edgenet is reset, update `KNOWN_GENESIS`.
+If Edgenet can't be reached, panels show `src/data/snapshot.json` with its date; coins fall back to `src/data/coins.json`. Refresh both with `npm run snapshot`, or one with `npm run snapshot -- coins` (or `edgenet`). If a launchpad changes its signing key, its seals will show as not matching until the pinned key is checked and updated by hand. After editing `src/data/facts.ts`, update `FACTS_CHECKED`. If Edgenet is reset, update `KNOWN_GENESIS`.
 
 Each page's sub-sections are listed in `src/lib/pages.ts`; every `id` there must exist on the page. The signing demo uses random keys that stay in memory (`src/lib/lab.ts`).
 
