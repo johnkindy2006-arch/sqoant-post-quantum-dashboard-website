@@ -64,7 +64,7 @@ export function Wallet({ programId = config.registryProgramId, rpcUrl = config.r
         <p className="lead">Solana is building a registry where holders record post-quantum backup keys. {enabled ? 'Paste a public address to look it up.' : 'It isn’t open yet, so no wallet has an official record. You can still check that an address is valid.'}</p>
       </div>
 
-      <section className="panel glow check" aria-label="Wallet check">
+      <section className="panel glow check" id="check" aria-label="Wallet check">
         <form onSubmit={submit} noValidate>
           <label htmlFor="address">Public Solana address</label>
           <div className="check-row">
@@ -112,8 +112,8 @@ export function Wallet({ programId = config.registryProgramId, rpcUrl = config.r
         </div>
       </section>
 
-      <section className="section" aria-labelledby="how">
-        <div className="section-head"><h2 id="how">How recording a key is meant to work</h2></div>
+      <section className="section" id="how" aria-labelledby="how-title">
+        <div className="section-head"><h2 id="how-title">How recording a key is meant to work</h2></div>
         <ol className="steps">
           <li><h3>Your wallet makes the keys</h3><p>It creates post-quantum backup keys, usually from the recovery phrase you already have.</p></li>
           <li><h3>It records a fingerprint</h3><p>A 32-byte commitment to those keys goes on-chain, signed with your current key. The keys themselves stay private.</p></li>
@@ -122,13 +122,22 @@ export function Wallet({ programId = config.registryProgramId, rpcUrl = config.r
         <p className="hint">Based on the <a href={sources.registry.url} target="_blank" rel="noreferrer">registry’s documentation</a>, read 31 Dec 2026. The design can still change.</p>
       </section>
 
-      <Panel title="Is the registry open?" source={sources.registry} freshness={registryFreshness} onRetry={() => void programIdLive.refresh()}>
+      <Panel id="registry" title="Is the registry open?" source={sources.registry} freshness={registryFreshness} onRetry={() => void programIdLive.refresh()}>
         {status.data === 'changed' ? (
           <p>The registry’s source code has changed and may now name an official program. Sqoant hasn’t verified it yet, so lookups {enabled ? 'use the program set by the site operator' : 'stay off for now'}.</p>
         ) : (
           <p><strong>Not yet.</strong> {status.data === 'placeholder' ? 'The official code still has a blank program ID, which means it has no official deployment.' : 'When last checked on 31 Dec 2026, the official code had a blank program ID, which means no official deployment.'} Its authors mark it as an unaudited demo. The Solana Foundation’s roadmap had planned it for December 2026.</p>
         )}
       </Panel>
+
+      <section className="section" id="safety" aria-labelledby="safety-title">
+        <div className="section-head"><h2 id="safety-title">Stay safe while you wait</h2><p>New technology attracts scams. Three rules cover most of them.</p></div>
+        <ul className="steps is-plain">
+          <li><h3>There is nothing to upgrade today</h3><p>Post-quantum signing isn’t live on mainnet. Treat any site that offers to “quantum-proof” your wallet now as a scam.</p></li>
+          <li><h3>Your recovery phrase stays with you</h3><p>Looking something up only ever needs a public address. Nobody checking a wallet needs your phrase or private key.</p></li>
+          <li><h3>Take your time</h3><p>Pressure is the warning sign. When signing does go live, start from your own wallet app, not from a link someone sent you.</p></li>
+        </ul>
+      </section>
     </>
   );
 }

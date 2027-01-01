@@ -1,6 +1,10 @@
 import raw from './snapshot.json';
 import type { Overview, SchemeSample } from '../lib/edgenet.ts';
 
+/**
+ * If the target date moves, also change src/lib/countdown.ts, index.html,
+ * scripts/social-card.html and public/solana-post-quantum-target.ics.
+ */
 /** Everything here was read from the named source on this date. */
 export const FACTS_CHECKED = '2026-12-31';
 
@@ -72,6 +76,16 @@ export const schemes: SignatureScheme[] = [
     tradeoff: 'Relies only on hash functions, but one signature nearly fills an 8 KB transaction.',
   },
 ];
+
+/** Bytes one signer adds to a typed (v2) transaction, from SIMD-0759: signature, key and type bytes together. */
+export const SIGNER_BYTES = { 'ml-dsa-44': 3734, ed25519: 65 } as const;
+
+/** Transaction size limits. Update `when` as each one ships. */
+export const LIMITS = [
+  { name: '4 KB', bytes: 4096, when: 'Today' },
+  { name: '8 KB', bytes: 8192, when: 'Planned, Jan 2027' },
+  { name: '12 KB', bytes: 12_288, when: 'Planned, Feb 2027' },
+] as const;
 
 export type MilestoneState = 'done' | 'partial' | 'planned';
 export interface Milestone {

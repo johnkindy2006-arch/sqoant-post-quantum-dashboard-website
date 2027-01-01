@@ -17,7 +17,8 @@ export function withFallback<T>(live: LiveState<T>, fallback: { data: T; at: num
   return { data: fallback.data, freshness: { kind: 'snapshot', at: fallback.at, loading: live.loading } };
 }
 
-function Badge({ freshness: f }: { freshness: Freshness }) {
+function Badge({ freshness: f, label }: { freshness: Freshness; label?: string }) {
+  if (label) return <span className="badge badge-snap">{label}</span>;
   if (f.kind === 'live') return <span className={`badge ${f.stale ? 'badge-snap' : 'badge-live'}`}>{f.stale ? 'Last reading' : 'Live'}</span>;
   if (f.kind === 'none') return <span className="badge badge-snap">{f.loading ? 'Checking' : 'Unavailable'}</span>;
   if (f.kind === 'published') return <span className="badge badge-pub">Published</span>;
@@ -37,17 +38,20 @@ interface PanelProps {
   onRetry?: () => void;
   children: ReactNode;
   className?: string;
+  id?: string;
+  /** Replaces the badge text, for example while a stream is paused. */
+  label?: string;
 }
 
-export function Panel({ title, source, freshness, onRetry, children, className = '' }: PanelProps) {
+export function Panel({ title, source, freshness, onRetry, children, className = '', id, label }: PanelProps) {
   const failed =
     (freshness.kind === 'live' && freshness.stale) ||
     ((freshness.kind === 'snapshot' || freshness.kind === 'none') && !freshness.loading);
   return (
-    <section className={`panel glow ${className}`} aria-label={title}>
+    <section className={`panel glow ${className}`} aria-label={title} id={id}>
       <header className="panel-head">
         <h2>{title}</h2>
-        <Badge freshness={freshness} />
+        <Badge freshness={freshness} label={label} />
       </header>
       {children}
       {/* Announced only when something goes wrong, so routine refreshes stay quiet. */}

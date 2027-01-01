@@ -51,9 +51,11 @@ export function createLive<T>(fetcher: () => Promise<T>, intervalMs: number): Li
   };
 }
 
-export function useLive<T>(resource: LiveResource<T>): LiveState<T> {
+/** Pass `on = false` to keep showing the last reading without asking for new ones. */
+export function useLive<T>(resource: LiveResource<T>, on = true): LiveState<T> {
   const state = useSyncExternalStore(resource.subscribe, resource.get);
   useEffect(() => {
+    if (!on) return;
     const refreshIfStale = () => {
       const { updatedAt, failed } = resource.get();
       const stale = updatedAt === null || Date.now() - updatedAt >= resource.intervalMs * 0.9;
@@ -66,6 +68,6 @@ export function useLive<T>(resource: LiveResource<T>): LiveState<T> {
       clearInterval(timer);
       document.removeEventListener('visibilitychange', refreshIfStale);
     };
-  }, [resource]);
+  }, [resource, on]);
   return state;
 }

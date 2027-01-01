@@ -1,5 +1,7 @@
 import { Countdown } from '../components/Countdown.tsx';
 import { Deck } from '../components/Deck.tsx';
+import { HeroActions } from '../components/HeroActions.tsx';
+import { Arrow } from '../components/icons.tsx';
 import { Lattice } from '../components/Lattice.tsx';
 import { AnimatedNumber } from '../components/Number.tsx';
 import { Panel, withFallback } from '../components/Panel.tsx';
@@ -11,6 +13,13 @@ import { overviewLive, sampleLive } from '../data/live.ts';
 import { formatDay, formatNumber } from '../lib/format.ts';
 import { useLive } from '../lib/live.ts';
 
+const EXPLORE = [
+  ['/about#try', 'Sign a message yourself', 'Make a real post-quantum signature in your browser, then try to break it.'],
+  ['/activity#blocks', 'Watch blocks arrive', 'See test-cluster blocks as they land, and which ones use ML-DSA-44.'],
+  ['/activity#fit', 'See what fits', 'Add signers and find out how much room a transaction has left.'],
+  ['/wallet#safety', 'Spot an upgrade scam', 'What to ignore while post-quantum signing isn’t live.'],
+] as const;
+
 export function Home() {
   const overview = withFallback(useLive(overviewLive), { data: snapshot.overview, at: snapshot.takenAt });
   const sample = withFallback(useLive(sampleLive), { data: snapshot.sample, at: snapshot.takenAt });
@@ -19,7 +28,7 @@ export function Home() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" id="countdown" aria-label="Countdown">
         <Lattice />
         <div className="hero-copy">
           <h1>Solana’s <span className="nowrap">post-quantum</span> countdown.</h1>
@@ -32,9 +41,15 @@ export function Home() {
           Counting to 1 February 2027, 00:00 UTC, the start of the target month. No exact day has been announced.{' '}
           <a href={sources.roadmap.url} target="_blank" rel="noreferrer">{sources.roadmap.label}</a>, checked {formatDay(FACTS_CHECKED)}.
         </p>
+        <HeroActions />
       </section>
 
-      <div className="grid-2">
+      <section className="section" id="now" aria-labelledby="now-title">
+        <div className="section-head">
+          <h2 id="now-title">Right now</h2>
+          <p>Live readings from Edgenet, the public test cluster where post-quantum signing already works.</p>
+        </div>
+        <div className="grid-2">
         <Panel title="ML-DSA-44 use on the test cluster" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.refresh()}>
           <SchemeShare sample={sample.data} />
         </Panel>
@@ -47,16 +62,26 @@ export function Home() {
           </dl>
           <TransitionLink className="button" to="/activity">See all activity</TransitionLink>
         </Panel>
-      </div>
+        </div>
+      </section>
 
-      <section className="section" aria-labelledby="road">
+      <section className="section" id="road" aria-labelledby="road-title">
         <div className="section-head">
-          <h2 id="road">The road to mainnet</h2>
+          <h2 id="road-title">The road to mainnet</h2>
           <p>What has shipped, what is planned, and what isn’t usable yet. Checked {formatDay(FACTS_CHECKED)}.</p>
         </div>
         <Deck label="Roadmap milestones" start={3}>
           {milestones.map((m) => <MilestoneCard key={m.title} milestone={m} />)}
         </Deck>
+      </section>
+
+      <section className="section" id="explore" aria-labelledby="explore-title">
+        <h2 id="explore-title">Look closer</h2>
+        <ul className="explore">
+          {EXPLORE.map(([to, title, body]) => (
+            <li key={to}><TransitionLink to={to} className="glow"><span><strong>{title}</strong>{body}</span><Arrow /></TransitionLink></li>
+          ))}
+        </ul>
       </section>
     </>
   );

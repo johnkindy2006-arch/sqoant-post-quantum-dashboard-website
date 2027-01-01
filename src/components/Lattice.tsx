@@ -3,11 +3,12 @@ import { useReducedMotion } from '../lib/motion.ts';
 
 const COLS = 34;
 const ROWS = 20;
+const RIPPLE_MS = 1800;
 const mix = (a: number, b: number, t: number) => Math.round(a + (b - a) * t);
 
 /**
  * A field of lattice points, the structure ML-DSA is built on. It drifts slowly
- * and lifts under the pointer. Decorative, so it never takes input itself.
+ * and lifts under the pointer, and a press sends a ring through it. Decorative, so it never takes input itself.
  */
 export function Lattice() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -19,6 +20,7 @@ export function Lattice() {
     if (!canvas || !ctx) return;
     let w = 0, h = 0, frame = 0, visible = true;
     let px = 0.68, py = 0.4, tx = px, ty = py, lift = 0, liftTo = 0;
+    let ripples: { x: number; y: number; at: number }[] = [];
 
     const draw = (time: number) => {
       ctx.clearRect(0, 0, w, h);
@@ -26,6 +28,7 @@ export function Lattice() {
       py += (ty - py) * 0.08;
       lift += (liftTo - lift) * 0.06;
       const t = time / 2600;
+      ripples = ripples.filter((r) => time - r.at < RIPPLE_MS);
       const points: [number, number, number][] = [];
       for (let r = 0; r < ROWS; r++) {
         const depth = r / (ROWS - 1);
@@ -36,7 +39,13 @@ export function Lattice() {
           const y0 = h * (0.16 + depth * depth * 0.86);
           const wave = Math.sin(c * 0.42 + t + r * 0.3) * Math.cos(r * 0.5 - t * 0.7);
           const near = Math.exp(-(((x - px * w) / (w * 0.13 + 60)) ** 2 + ((y0 - py * h) / (h * 0.24)) ** 2));
-          points.push([x, y0 - (wave * 11 + near * (26 + lift * 46)) * scale, near]);
+          let ring = 0;
+          for (const rip of ripples) {
+            const age = Math.max(0, time - rip.at) / RIPPLE_MS;
+            const far = Math.hypot(x - rip.x, (y0 - rip.y) * 1.7);
+            ring += Math.exp(-(((far - age * 1100) / 70) ** 2)) * (1 - age);
+          }
+          points.push([x, y0 - (wave * 11 + near * (26 + lift * 46) + ring * 34) * scale, Math.min(1, near + ring * 0.8)]);
         }
       }
       for (let r = 0; r < ROWS; r++) {
@@ -88,6 +97,7 @@ export function Lattice() {
       tx = (e.clientX - box.left) / box.width;
       ty = (e.clientY - box.top) / box.height;
       liftTo = 1;
+      if (e.type === 'pointerdown' && e.clientY > box.top) ripples.push({ x: e.clientX - box.left, y: e.clientY - box.top, at: performance.now() });
     };
     const ro = new ResizeObserver(resize);
     const io = new IntersectionObserver(([entry]) => {

@@ -10,7 +10,7 @@ export function TransitionLink({ onClick, ...props }: LinkProps) {
       onClick={(e: MouseEvent<HTMLAnchorElement>) => {
         onClick?.(e);
         const plain = e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
-        if (plain && !e.defaultPrevented && props.to !== pathname) captureLeavingPage();
+        if (plain && !e.defaultPrevented && String(props.to).split('#')[0] !== pathname) captureLeavingPage();
       }}
     />
   );

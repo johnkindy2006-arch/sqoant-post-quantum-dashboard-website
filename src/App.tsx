@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { Route, Routes, useLocation, useNavigate } from 'react-router';
 import { Mark, navIcons } from './components/icons.tsx';
+import { SubNav } from './components/SubNav.tsx';
 import { TransitionLink } from './components/TransitionLink.tsx';
 import { isFlick, prefersReducedMotion, useSwipe } from './lib/motion.ts';
 import { pageIndex, pages } from './lib/pages.ts';
@@ -36,7 +37,7 @@ function NotFound() {
 }
 
 export function App() {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const navigate = useNavigate();
   const index = pageIndex(pathname);
   const page = useRef<HTMLElement>(null);
@@ -47,28 +48,39 @@ export function App() {
 
   useLayoutEffect(() => {
     document.title = pages[index]?.title ?? 'Page not found | Sqoant';
-    if (firstRender.current) {
-      firstRender.current = false;
+    const section = hash ? document.getElementById(hash.slice(1)) : null;
+    const first = firstRender.current;
+    firstRender.current = false;
+    if (first || previous.current === index) {
+      if (!section) return;
+      section.scrollIntoView?.({ behavior: first || prefersReducedMotion() ? 'auto' : 'smooth' });
+      if (!first) {
+        section.tabIndex = -1;
+        section.focus({ preventScroll: true });
+      }
       return;
     }
-    if (previous.current === index) return;
     const direction = Math.sign(index - previous.current);
     previous.current = index;
     window.scrollTo(0, 0);
+    section?.scrollIntoView?.({ behavior: 'auto' });
     page.current?.focus({ preventScroll: true });
     if (page.current) playEnter(page.current, direction);
-  }, [index]);
+  }, [index, hash, key]);
 
-  // A soft light that follows the mouse across panels.
+  // A soft light follows the mouse across panels, and cards lean toward it.
   useEffect(() => {
     if (prefersReducedMotion()) return;
     const light = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
-      const panel = (e.target as Element).closest?.<HTMLElement>('.glow');
+      const panel = (e.target as Element).closest?.<HTMLElement>('.glow, .flip');
       if (!panel) return;
       const box = panel.getBoundingClientRect();
       panel.style.setProperty('--mx', `${e.clientX - box.left}px`);
       panel.style.setProperty('--my', `${e.clientY - box.top}px`);
+      if (!panel.matches('.flip, .milestone')) return;
+      panel.style.setProperty('--ry', `${((e.clientX - box.left) / box.width - 0.5) * 14}deg`);
+      panel.style.setProperty('--rx', `${(0.5 - (e.clientY - box.top) / box.height) * 10}deg`);
     };
     document.addEventListener('pointermove', light, { passive: true });
     return () => document.removeEventListener('pointermove', light);
@@ -119,6 +131,7 @@ export function App() {
         <Nav current={index} />
       </header>
       <p className="status-bar"><i aria-hidden="true" /> Post-quantum signatures are not live on Solana mainnet yet.</p>
+      {index >= 0 && <SubNav key={pathname} sections={pages[index]!.sections} />}
       <div className="stage" ref={stage}>
         <main className="page" id="content" key={pathname} ref={page} tabIndex={-1}>
           <Routes>

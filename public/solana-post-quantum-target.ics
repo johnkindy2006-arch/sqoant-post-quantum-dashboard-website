@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Sqoant//Countdown//EN
+BEGIN:VEVENT
+UID:solana-post-quantum-target-2027-02@sqoant.vercel.app
+DTSTAMP:20270101T000000Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Solana post-quantum target month starts
+DESCRIPTION:Core developers are aiming for February 2027. No exact day has 
+ been announced\, so this is a target and not a launch date.
+URL:https://sqoant.vercel.app/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
