@@ -130,7 +130,7 @@ export function App() {
         <TransitionLink to="/" className="brand" aria-label="Sqoant home"><Mark /> Sqoant</TransitionLink>
         <Nav current={index} />
       </header>
-      <p className="status-bar"><i aria-hidden="true" /> Post-quantum signatures are not live on Solana mainnet yet.</p>
+      <aside className="status-bar" aria-label="Network status"><i aria-hidden="true" /><p>Post-quantum signatures are not live on Solana mainnet yet.</p></aside>
       {index >= 0 && <SubNav key={pathname} sections={pages[index]!.sections} />}
       <div className="stage" ref={stage}>
         <main className="page" id="content" key={pathname} ref={page} tabIndex={-1}>

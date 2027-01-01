@@ -70,7 +70,7 @@ export function BlockStream() {
   }, []);
 
   return (
-    <Panel id="blocks" title="Blocks arriving now" source={sources.edgenet} freshness={freshness} onRetry={() => void blocksLive.refresh()} label={paused ? 'Paused' : undefined}>
+    <Panel id="blocks" title="Blocks arriving now" source={sources.edgenet} freshness={freshness} onRetry={() => void blocksLive.retry()} label={paused ? 'Paused' : undefined}>
       <div ref={box} className="stream">
         <Belt tiles={tiles} paused={paused} />
         <ul className="legend">

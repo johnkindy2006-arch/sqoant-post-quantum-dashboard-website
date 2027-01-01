@@ -82,3 +82,24 @@ test('no section overflows on a small phone', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
 });
+
+test('a blocked script leaves a message, not a blank page', async ({ page }) => {
+  await page.route(/\/assets\/.*\.js/, (r) => r.fulfill({ status: 403, body: '' }));
+  await page.goto('/');
+  await expect(page.locator('.boot')).toBeHidden();
+  await expect(page.getByText('Sqoant is taking too long to load.')).toBeVisible({ timeout: 8000 });
+  await expect(page.getByRole('link', { name: 'reload the page' })).toBeVisible();
+});
+
+test('live panels recover on their own after an outage', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/');
+  await expect(page.getByText('Live data is unavailable right now')).toHaveCount(2);
+  await page.route('https://edgenet.solana.com/**', async (r) => {
+    const calls = r.request().postDataJSON() as { id: number; method: string }[];
+    const stats: Record<string, unknown> = { getGenesisHash: 'x', getVersion: { 'solana-core': '5.0.0' }, getSlot: 5, getTransactionCount: 42, getRecentPerformanceSamples: [], getEpochInfo: { absoluteSlot: 5, transactionCount: 42 } };
+    await r.fulfill({ json: calls.map(({ id, method }) => ({ id, result: stats[method] })) });
+  });
+  await page.clock.runFor(16_000);
+  await expect(page.getByText('Live', { exact: true }).first()).toBeVisible();
+});

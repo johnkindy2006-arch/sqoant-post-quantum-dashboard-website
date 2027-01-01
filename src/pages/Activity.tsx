@@ -23,16 +23,16 @@ export function Activity() {
 
       <BlockStream />
 
-      <Panel id="history" title={`Transactions, last ${minutes >= 120 ? `${Math.round(minutes / 60)} hours` : `${minutes} minutes`}`} source={sources.edgenet} freshness={overview.freshness} onRetry={() => void overviewLive.refresh()}>
+      <Panel id="history" title={`Transactions, last ${minutes >= 120 ? `${Math.round(minutes / 60)} hours` : `${minutes} minutes`}`} source={sources.edgenet} freshness={overview.freshness} onRetry={() => void overviewLive.retry()}>
         <ActivityChart buckets={buckets} />
       </Panel>
 
       <div className="grid-2" id="use">
-        <Panel title="How many used ML-DSA-44" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.refresh()}>
+        <Panel title="How many used ML-DSA-44" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.retry()}>
           <SchemeShare sample={sample.data} />
           <p className="hint">The cluster publishes no all-time ML-DSA-44 total. We sample transactions evenly from the last 12 hours and check each signature, so this is an estimate and shifts a little between readings.</p>
         </Panel>
-        <Panel title="Newest transactions" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.refresh()}>
+        <Panel title="Newest transactions" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.retry()}>
           {sample.data.recent.length === 0 ? (
             <p className="empty">Nothing recent to list. New transactions will appear here.</p>
           ) : (

@@ -19,9 +19,16 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Sqoant: Solana’s post-quantum countdown</title>
+    <!-- Shown only if the app's script hasn't started after 6 seconds. React replaces it. -->
+    <style>
+      html { background: #070818; }
+      .boot { visibility: hidden; padding: 24px; color: #eef0ff; font: 18px/1.6 system-ui, sans-serif; animation: boot 0s 6s forwards !important; }
+      .boot a { color: #a9bcff; }
+      @keyframes boot { to { visibility: visible; } }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p class="boot">Sqoant is taking too long to load. Check your connection, then <a href="">reload the page</a>. Post-quantum signatures are not live on Solana mainnet yet.</p></div>
     <noscript><p style="padding:24px;color:#eef0ff">Sqoant needs JavaScript to show live data. Post-quantum signatures are not live on Solana mainnet yet.</p></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>

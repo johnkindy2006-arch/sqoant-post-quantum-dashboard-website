@@ -54,7 +54,7 @@ export function Wallet({ programId = config.registryProgramId, rpcUrl = config.r
 
   const registryFreshness: Freshness = status.updatedAt
     ? { kind: 'live', at: status.updatedAt, stale: status.failed }
-    : { kind: 'none', loading: status.loading };
+    : { kind: 'none', loading: status.loading && !status.failed };
   const invalid = result.kind === 'invalid';
 
   return (
@@ -122,7 +122,7 @@ export function Wallet({ programId = config.registryProgramId, rpcUrl = config.r
         <p className="hint">Based on the <a href={sources.registry.url} target="_blank" rel="noreferrer">registry’s documentation</a>, read 31 Dec 2026. The design can still change.</p>
       </section>
 
-      <Panel id="registry" title="Is the registry open?" source={sources.registry} freshness={registryFreshness} onRetry={() => void programIdLive.refresh()}>
+      <Panel id="registry" title="Is the registry open?" source={sources.registry} freshness={registryFreshness} onRetry={() => void programIdLive.retry()}>
         {status.data === 'changed' ? (
           <p>The registry’s source code has changed and may now name an official program. Sqoant hasn’t verified it yet, so lookups {enabled ? 'use the program set by the site operator' : 'stay off for now'}.</p>
         ) : (

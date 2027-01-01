@@ -64,7 +64,7 @@ export function SignLab() {
         </div>
         <p id="lab-help" className="hint">This runs in your browser with new throwaway keys. They aren’t a wallet, nothing is sent or saved, and nothing touches Solana.</p>
       </form>
-      {state === 'failed' && <p role="alert" className="error">The signing code could not load. Check your connection and try again.</p>}
+      {state === 'failed' && <p role="alert" className="error">The signing code could not load. Check your connection, then reload the page.</p>}
       {signed && (
         <>
           <div className="grid-2">

@@ -14,7 +14,7 @@ export function withFallback<T>(live: LiveState<T>, fallback: { data: T; at: num
   if (live.data !== null && live.updatedAt !== null) {
     return { data: live.data, freshness: { kind: 'live', at: live.updatedAt, stale: live.failed } };
   }
-  return { data: fallback.data, freshness: { kind: 'snapshot', at: fallback.at, loading: live.loading } };
+  return { data: fallback.data, freshness: { kind: 'snapshot', at: fallback.at, loading: live.loading && !live.failed } };
 }
 
 function Badge({ freshness: f, label }: { freshness: Freshness; label?: string }) {

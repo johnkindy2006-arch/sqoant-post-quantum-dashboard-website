@@ -50,10 +50,10 @@ export function Home() {
           <p>Live readings from Edgenet, the public test cluster where post-quantum signing already works.</p>
         </div>
         <div className="grid-2">
-        <Panel title="ML-DSA-44 use on the test cluster" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.refresh()}>
+        <Panel title="ML-DSA-44 use on the test cluster" source={sources.edgenet} freshness={sample.freshness} onRetry={() => void sampleLive.retry()}>
           <SchemeShare sample={sample.data} />
         </Panel>
-        <Panel title="Edgenet, the public test cluster" source={sources.edgenet} freshness={overview.freshness} onRetry={() => void overviewLive.refresh()}>
+        <Panel title="Edgenet, the public test cluster" source={sources.edgenet} freshness={overview.freshness} onRetry={() => void overviewLive.retry()}>
           <p className="big"><AnimatedNumber value={stats.totalTransactions} /> <small>test transactions of every type{known ? `, since the ${formatDay(KNOWN_GENESIS.started)} restart` : ' since its last reset'}</small></p>
           <dl className="facts">
             <div><dt>Current slot</dt><dd>{formatNumber(stats.slot)}</dd></div>

@@ -39,6 +39,7 @@ for (const [path, title] of PAGES) {
   test(`${path} renders with no errors, overflow or layout shift`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (m) => { if (/Content Security Policy/.test(m.text())) errors.push(m.text()); });
     await page.addInitScript(() => {
       (window as any).cls = 0;
       new PerformanceObserver((l) => l.getEntries().forEach((e: any) => { if (!e.hadRecentInput) (window as any).cls += e.value; }))
